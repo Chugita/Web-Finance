@@ -858,6 +858,9 @@ header .ticker-window.gax-quote-box .ticker-unavailable{color:#9eaaa0}
 }
 @media(max-width:360px){.wrap{padding-left:18px;padding-right:18px}.big{font-size:27px}.hero h1{font-size:27px}.nav-actions{gap:5px}}
 
+.gax-lead-consent>summary{cursor:pointer;color:var(--green);font:400 12px/1.6 var(--mono)}
+.gax-lead-consent[open]>.gax-consent-label{margin-top:14px}.gax-whatsapp-contact{display:flex;width:100%;justify-content:center;margin-top:20px;text-align:center;white-space:normal}
+@media(max-width:650px){#modal .modal-box{padding:32px 20px 24px}#modal .btn{white-space:normal;line-height:1.5}#modal .modal-box h2{padding-right:25px}}
 </style>
 </head>
 <body>
@@ -900,7 +903,7 @@ header .ticker-window.gax-quote-box .ticker-unavailable{color:#9eaaa0}
     </div>
     <div class="nav-actions">
         <button class="lang" id="langBtn" type="button">ES / EN</button>
-        <button class="btn" type="button" data-open-modal id="navBtnMeeting">SOLICITAR CONVERSACIÓN ↗</button>
+        <button class="btn" type="button" data-open-modal id="navBtnMeeting">QUIERO CONVERSAR SOBRE MIS OBJETIVOS ↗</button>
     </div>
 
 </header>
@@ -1241,7 +1244,7 @@ header .ticker-window.gax-quote-box .ticker-unavailable{color:#9eaaa0}
         <div class="section-label"><span class="micro" id="tCloseMicro1">07 / TU PRÓXIMO PASO</span><span class="micro muted" id="tCloseMicro2">GAX / CONTACTO</span></div>
         <h2 id="tCloseTitle">YA CONOCÉS TU<br>PUNTO DE PARTIDA.<br><span class="accent">AHORA, DISEÑEMOS<br>LO QUE SIGUE.</span></h2>
         <p id="tCloseDesc">Una conversación para profundizar en tus objetivos, evaluar tu situación y explorar los próximos pasos que tengan sentido para vos.</p>
-        <button type="button" class="btn" data-open-modal id="tCloseBtn">SOLICITAR UNA CONVERSACIÓN ↗</button>
+        <button type="button" class="btn" data-open-modal id="tCloseBtn">QUIERO CONVERSAR SOBRE MIS OBJETIVOS ↗</button>
         <p class="small-note" id="tCloseNote">SIN COMPROMISO DE CONTRATACIÓN · EL DIAGNÓSTICO WEB ES ORIENTATIVO</p>
     </div>
 </section>
@@ -1258,21 +1261,22 @@ header .ticker-window.gax-quote-box .ticker-unavailable{color:#9eaaa0}
     <div class="modal-box">
         <button class="modal-close" type="button" id="closeModal" aria-label="Cerrar">×</button>
         <span class="micro" id="tModalMicro">GAX / CONTACTO</span>
-        <h2 id="modalTitle">Solicitar una conversación</h2>
-        <p id="tModalDesc" style="color:var(--muted);margin-bottom:24px;font-family:var(--mono)">Dejanos tus datos para solicitar una conversación. Si hiciste el diagnóstico o usaste los simuladores, podés compartir un resumen para preparar la reunión.</p>
-        <form id="contactForm">
-            <label class="field"><span id="tField1">NOMBRE Y APELLIDO</span><input name="name" autocomplete="name" minlength="2" maxlength="120" required></label>
-            <label class="field"><span id="tField2">CORREO ELECTRÓNICO</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
-            <label class="field"><span id="tField3">TELÉFONO / WHATSAPP</span><input type="tel" name="phone" autocomplete="tel" minlength="7" maxlength="40" pattern="(?:[^0-9]*[0-9]){7,}[^0-9]*" title="Ingresá al menos 7 dígitos" required></label>
-            <div class="gax-lead-consent">
+        <h2 id="modalTitle">Hablemos de tus objetivos</h2>
+        <p id="tModalDesc" style="color:var(--muted);margin-bottom:24px;font-family:var(--mono)">Contame qué querés planificar. Dejá tu nombre y correo y te voy a contactar para coordinar una primera conversación.</p>
+        <form id="contactForm" novalidate>
+            <label class="field"><span id="tField1">TU NOMBRE (OBLIGATORIO)</span><input name="name" autocomplete="name" minlength="2" maxlength="120" required></label>
+            <label class="field"><span id="tField2">CORREO ELECTRÓNICO (OBLIGATORIO)</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+            <label class="field"><span id="tField3">TELÉFONO / WHATSAPP (OPCIONAL)</span><input type="tel" name="phone" autocomplete="tel" minlength="7" maxlength="40" pattern="(?:[^0-9]*[0-9]){7,}[^0-9]*" title="Si agregás un teléfono, ingresá al menos 7 dígitos"></label>
+            <details class="gax-lead-consent"><summary id="financialSummaryToggle">Compartir mi resumen financiero (opcional)</summary>
                 <label class="gax-consent-label"><input type="checkbox" id="shareFinancialSummary" name="shareSummary"><span id="shareSummaryText">También quiero compartir mis respuestas y proyecciones financieras para preparar la reunión.</span></label>
                 <details id="leadSummaryDetails"><summary id="leadSummaryToggle">Ver qué información se incluiría</summary><div id="leadSummaryPreview" class="gax-lead-preview">—</div></details>
-            </div>
+            </details>
             <label class="gax-consent-label gax-contact-consent"><input type="checkbox" id="contactConsent" required><span id="contactConsentText">Autorizo a que me contacten por los datos que proporcioné para responder a esta consulta.</span></label>
             <label class="gax-honeypot" aria-hidden="true">Sitio web <input type="text" name="website" autocomplete="off" tabindex="-1"></label>
-            <button class="btn" type="submit" id="tModalBtn" style="width:100%;margin-top:10px;">SOLICITAR CONVERSACIÓN ↗</button>
+            <button class="btn" type="submit" id="tModalBtn" style="width:100%;margin-top:10px;">ENVIAR MI CONSULTA ↗</button>
             <p id="formFeedback" class="small-note" role="status" style="margin-top:15px;text-align:center;">Una solicitud no confirma fecha ni horario.</p>
         </form>
+        <a class="btn btn-outline gax-whatsapp-contact" id="contactWhatsApp" href="https://wa.me/5491161342197?text=Hola%2C%20quiero%20conversar%20sobre%20mis%20objetivos%20financieros%20a%20trav%C3%A9s%20de%20GAX." target="_blank" rel="noopener noreferrer"><span id="contactWhatsAppText">PREFIERO ESCRIBIR POR WHATSAPP ↗</span></a>
     </div>
 </div>
 
@@ -1488,7 +1492,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('methodMo
 let currentLang = 'es';
 const dict = {
     es: {        pageTitle: "GAX — El futuro se diseña",
-        navMeeting: "SOLICITAR CONVERSACIÓN ↗",
+        navMeeting: "QUIERO CONVERSAR SOBRE MIS OBJETIVOS ↗",
         tHeroMicro: "GAX / PLANIFICACIÓN FINANCIERA",
         tHeroTitle: "<span>EL FUTURO</span><span>NO SE ESPERA.</span><span class=\"accent\">SE DISEÑA.</span>",
         tHeroDesc: "Transformá lo que construís hoy en el patrimonio y la tranquilidad que querés para mañana.",
@@ -1558,20 +1562,20 @@ const dict = {
         tCloseMicro2: "GAX / CONTACTO",
         tCloseTitle: "YA CONOCÉS TU<br>PUNTO DE PARTIDA.<br><span class=\"accent\">AHORA, DISEÑEMOS<br>LO QUE SIGUE.</span>",
         tCloseDesc: "Una conversación para profundizar en tus objetivos, evaluar tu situación y explorar los próximos pasos que tengan sentido para vos.",
-        tCloseBtn: "SOLICITAR UNA CONVERSACIÓN ↗",
+        tCloseBtn: "QUIERO CONVERSAR SOBRE MIS OBJETIVOS ↗",
         tCloseNote: "SIN COMPROMISO DE CONTRATACIÓN · EL DIAGNÓSTICO WEB ES ORIENTATIVO",
         tFooterText: "PLANIFICACIÓN FINANCIERA / DISEÑÁ TU FUTURO",
         tModalMicro: "GAX / CONTACTO",
-        tModalTitle: "Solicitar una conversación",
-        tModalDesc: "Dejanos tus datos para solicitar una conversación. Si hiciste el diagnóstico o usaste los simuladores, podés compartir un resumen para preparar la reunión.",
-        tField1: "NOMBRE Y APELLIDO",
-        tField2: "CORREO ELECTRÓNICO",
-        tField3: "TELÉFONO / WHATSAPP",
-        tModalBtn: "SOLICITAR CONVERSACIÓN ↗"
+        tModalTitle: "Hablemos de tus objetivos",
+        tModalDesc: "Contame qué querés planificar. Dejá tu nombre y correo y te voy a contactar para coordinar una primera conversación.",
+        tField1: "TU NOMBRE (OBLIGATORIO)",
+        tField2: "CORREO ELECTRÓNICO (OBLIGATORIO)",
+        tField3: "TELÉFONO / WHATSAPP (OPCIONAL)",
+        tModalBtn: "ENVIAR MI CONSULTA ↗"
     },
     en: {
         pageTitle: "GAX — The Future is Designed",
-        navMeeting: "REQUEST A CONVERSATION ↗",
+        navMeeting: "LET’S TALK ABOUT MY GOALS ↗",
         tHeroMicro: "GAX / FINANCIAL PLANNING",
         tHeroTitle: "<span>THE FUTURE</span><span>IS NOT WAITED FOR.</span><span class=\"accent\">IT IS DESIGNED.</span>",
         tHeroDesc: "Transform what you build today into the wealth and peace of mind you want for tomorrow.",
@@ -1641,16 +1645,16 @@ const dict = {
         tCloseMicro2: "GAX / CONTACT",
         tCloseTitle: "NOW YOU KNOW YOUR<br>STARTING POINT.<br><span class=\"accent\">NOW, LET'S DESIGN<br>WHAT'S NEXT.</span>",
         tCloseDesc: "A conversation to dive deeper into your goals, assess your situation, and explore the next steps that make sense for you.",
-        tCloseBtn: "REQUEST A CONVERSATION ↗",
+        tCloseBtn: "LET’S TALK ABOUT MY GOALS ↗",
         tCloseNote: "NO OBLIGATION TO HIRE · WEB SELF-ASSESSMENT IS INDICATIVE",
         tFooterText: "FINANCIAL PLANNING / DESIGN YOUR FUTURE",
         tModalMicro: "GAX / CONTACT",
-        tModalTitle: "Request a conversation",
-        tModalDesc: "Leave your contact details to request a conversation. If you completed the diagnostic or simulations, you may opt to share a summary to prepare the meeting.",
-        tField1: "FULL NAME",
-        tField2: "EMAIL ADDRESS",
-        tField3: "PHONE / WHATSAPP",
-        tModalBtn: "REQUEST MEETING ↗"
+        tModalTitle: "Let’s talk about your goals",
+        tModalDesc: "Tell me what you would like to plan. Leave your name and email and I will contact you to arrange a first conversation.",
+        tField1: "YOUR NAME (REQUIRED)",
+        tField2: "EMAIL ADDRESS (REQUIRED)",
+        tField3: "PHONE / WHATSAPP (OPTIONAL)",
+        tModalBtn: "SEND MY REQUEST ↗"
     }
 };
 
@@ -1871,8 +1875,8 @@ function setGaxLanguage(next){
     if(methodCTA)methodCTA.textContent=captions.m2;
     const formFeedback=$('formFeedback');
     if(formFeedback&&formFeedback.dataset.emailOpened!=='true')formFeedback.textContent=next==='es'?'La solicitud no confirma fecha ni horario.':'A request does not confirm a date or time.';
-    $('mobileMeetingButton').setAttribute('aria-label',next==='es'?'Solicitar reunión con GAX':'Request a conversation with GAX');
-    $('mobileMeetingButton').setAttribute('title',next==='es'?'Solicitar reunión':'Request a conversation');
+    $('mobileMeetingButton').setAttribute('aria-label',next==='es'?'Solicitar reunión con GAX':'Let’s talk about your goals with GAX');
+    $('mobileMeetingButton').setAttribute('title',next==='es'?'Solicitar reunión':'Let’s talk about your goals');
     $('shareSummaryText').textContent=next==='es'
       ?'También quiero compartir mis respuestas y proyecciones financieras para preparar la reunión.'
       :'I also want to share my questionnaire answers and financial projections to prepare the meeting.';
@@ -1892,12 +1896,15 @@ setGaxLanguage('es');
 
 function gaxSyncMarketLabels(){
  const en=currentLang==='en';
+ $('financialSummaryToggle').textContent=en?'Share my financial summary (optional)':'Compartir mi resumen financiero (opcional)';
+ $('contactWhatsAppText').textContent=en?'I PREFER TO MESSAGE ON WHATSAPP ↗':'PREFIERO ESCRIBIR POR WHATSAPP ↗';
+ $('contactWhatsApp').href='https://wa.me/5491161342197?text='+encodeURIComponent(en?'Hello, I would like to discuss my financial goals through GAX.':'Hola, quiero conversar sobre mis objetivos financieros a través de GAX.');
  $('marketHeading').textContent=en?'Major markets':'Principales mercados';
  $('marketDataNote').textContent=en?'Index CFD and gold references. Data may be delayed.':'Referencias CFD de índices y oro. Datos con posible demora.';
  $('marketSourceLink').textContent=en?'Markets by TradingView':'Mercados por TradingView';
  $('marketDetailsLabel').textContent=en?'Quotes, sources and timestamps':'Cotizaciones, fuentes y horarios';
  $('marketDetailsNote').textContent=en?'Each timestamp comes from its provider. A request date does not guarantee real-time quotes.':'El horario de cada dato corresponde al proveedor. La fecha de consulta no garantiza una cotización en tiempo real.';
- $('contactForm').querySelector('[name=phone]').title=en?'Enter at least 7 digits':'Ingresá al menos 7 dígitos';
+ $('contactForm').querySelector('[name=phone]').title=en?'If you add a phone number, enter at least 7 digits':'Si agregás un teléfono, ingresá al menos 7 dígitos';
 }
 function gaxLoadIndexWidget(){
  const box=$('gaxIndexWidget');if(box.dataset.loaded)return;box.dataset.loaded='true';
@@ -2449,7 +2456,11 @@ function gaxMailto(payload){
 $('contactForm').addEventListener('submit',async event=>{
  event.preventDefault();
  const form=event.currentTarget;
- if(!form.reportValidity())return;
+ if($('tModalBtn').disabled)return;
+ if(!form.reportValidity()){
+  $('formFeedback').textContent=currentLang==='en'?'Check the highlighted fields before sending.':'Revisá los campos marcados antes de enviar.';
+  return;
+ }
  const data=new FormData(form);
  if(String(data.get('website')||'').trim())return;
  const contact={
@@ -2460,15 +2471,22 @@ $('contactForm').addEventListener('submit',async event=>{
  const includeSummary=$('shareFinancialSummary').checked;
  const payload={
   contact,
+  attribution:window.gaxAttribution||{},
   shareSummary:includeSummary,
   summary:includeSummary?gaxFinancialSummary():null,
   contactConsent:$('contactConsent').checked,
   submittedAt:new Date().toISOString()
  };
  const feedback=$('formFeedback'),submit=$('tModalBtn');
- if(!payload.contactConsent||!contact.name||!contact.email||!contact.phone)return;
+ if(!payload.contactConsent||contact.name.length<2||!contact.email){
+  feedback.textContent=currentLang==='en'?'Enter your name, email and contact consent.':'Completá tu nombre, correo y autorización de contacto.';
+  document.dispatchEvent(new CustomEvent('gax:contact-result',{detail:{status:'error',reason:'validation'}}));
+  return;
+ }
  submit.disabled=true;
  feedback.textContent=currentLang==='en'?'Sending request…':'Enviando consulta…';
+ let failureReason='network';
+ const result=(status,reason)=>document.dispatchEvent(new CustomEvent('gax:contact-result',{detail:{status,reason}}));
  try{
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),9000);
@@ -2481,10 +2499,12 @@ $('contactForm').addEventListener('submit',async event=>{
   }finally{clearTimeout(timer)}
   const data=await response.json().catch(()=>({}));
   if(response.status===400){
-   feedback.textContent=currentLang==='en'?'Check your contact details and consent. The phone number needs at least 7 digits.':'Revisá tus datos y el consentimiento. El teléfono debe tener al menos 7 dígitos.';
+   result('error','validation');
+   feedback.textContent=currentLang==='en'?'Check your name, email and consent. If provided, the phone number needs at least 7 digits.':'Revisá tu nombre, correo y consentimiento. Si agregaste teléfono, debe tener al menos 7 dígitos.';
    return;
   }
   if(response.status===429){
+   result('error','rate_limit');
    feedback.textContent=currentLang==='en'?'Too many requests. Please try again later.':'Se realizaron demasiadas solicitudes. Volvé a intentar más tarde.';
    return;
   }
@@ -2492,10 +2512,12 @@ $('contactForm').addEventListener('submit',async event=>{
    feedback.textContent=currentLang==='en'
     ?'Request sent. We will contact you to arrange a time; no meeting is booked yet.'
     :'Consulta enviada. Te contactaremos para coordinar día y horario; todavía no hay una reunión reservada.';
-   form.reset();return;
+   result('success','');form.reset();return;
   }
+  failureReason=response.status===503?'service':response.ok?'outcome_unknown':'server';
   throw Error('Mail service not active');
  }catch(error){
+  result('error',error?.name==='AbortError'?'timeout':failureReason);
   // Graceful, transparent fallback: user's mail app must explicitly send.
   const mailto=gaxMailto(payload);
   const link=document.createElement('a');
@@ -3122,6 +3144,6 @@ window.addEventListener('DOMContentLoaded',initBeeAcrossPage,{once:true});
 </script>
 
 <!-- Anonymous interaction counts: works only with /api/gax-event on production Worker. -->
-<script src="/gax-analytics.js?v=20261126-real-input" defer></script>
+<script src="/gax-analytics.js?v=20261202-conversion-v2" defer></script>
 </body>
 </html>

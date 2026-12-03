@@ -39,17 +39,22 @@ const GAX_ALLOWED_EVENTS=new Set([
  'page_view','engaged_visit','meeting_intent',
  'diagnostic_started','question_completed','diagnostic_completed',
  'capacity_used','time_used','goals_used',
- 'meeting_opened','form_started','form_sent'
+ 'meeting_opened','form_started','form_sent','form_edit_started','form_submit_attempt','form_validation_blocked','form_send_failed','form_client_confirmed','whatsapp_clicked','email_fallback_clicked'
 ]);
 const GAX_ALLOWED_LABELS=new Set([
- '1','2','3','4','nav','floating','closing','method','other',''
+ '1','2','3','4','nav','floating','closing','method','other','','advisor','contact','name','email','phone','consent','validation','rate_limit','service','server','network','timeout','outcome_unknown'
 ]);
-function recordGaxEvent(env,name,label=''){
+function gaxSafeAttribution(value){
+ const a=value&&typeof value==='object'?value:{};
+ const pick=(v,list,fallback='other')=>list.includes(v)?v:fallback;
+ return [pick(a.source,['linkedin','instagram','facebook','whatsapp','direct','unknown'],'unknown'),pick(a.medium,['post','story','estado','perfil',''],''),pick(a.campaign,['gax_2semanas','gax_presentacion',''],''),pick(a.content,['ahorro','plazos','metas','experiencia',''],''),'v2',a.traffic==='test'?'test':'live'];
+}
+function recordGaxEvent(env,name,label='',attribution){
  if(!GAX_ALLOWED_EVENTS.has(name)||!env.GAX_EVENTS?.writeDataPoint)return false;
  const safeLabel=GAX_ALLOWED_LABELS.has(label)?label:'other';
  try{
   env.GAX_EVENTS.writeDataPoint({
-   blobs:[name,safeLabel],
+   blobs:[name,safeLabel,...gaxSafeAttribution(attribution)],
    doubles:[1],
    indexes:[name]
   });
@@ -73,7 +78,7 @@ async function postGaxEvent(request,env){
  let payload;
  try{
   const raw=await request.text();
-  if(raw.length>256)return json({ok:false},413);
+  if(raw.length>512)return json({ok:false},413);
   payload=JSON.parse(raw);
  }catch{return json({ok:false},400);}
  if(!GAX_ALLOWED_EVENTS.has(payload?.event)||payload.event==='form_sent')
@@ -82,7 +87,7 @@ async function postGaxEvent(request,env){
   const quota=await env.EVENT_RATE_LIMITER.limit({key:address});
   if(!quota.success)return json({ok:false},429);
  }catch{return json({ok:false},503);}
- const written=recordGaxEvent(env,payload.event,typeof payload.label==='string'?payload.label:'');
+ const written=recordGaxEvent(env,payload.event,typeof payload.label==='string'?payload.label:'',payload.attribution);
  if(!written)return json({ok:false,error:'Analytics temporarily unavailable'},503);
  return json({ok:true});
 }
@@ -112,7 +117,7 @@ async function postContact(request,env){
  if(typeof body?.website==='string'&&body.website.trim())return json({sent:true,booked:false});
  const contact=body?.contact||{};
  const name=clean(contact.name,120),email=clean(contact.email,200),phone=clean(contact.phone,40);
- if(!name||name.length<2||!safeEmail(email)||!phone||phone.replace(/\D/g,'').length<7||body?.contactConsent!==true)
+ if(!name||name.length<2||!safeEmail(email)||(phone&&phone.replace(/\D/g,'').length<7)||body?.contactConsent!==true)
   return json({sent:false,error:'Incomplete contact data or consent'},400);
  // Per-IP limiter applied before the two transactional mail requests.
  // RATE LIMITER must be configured in wrangler.jsonc. Reject if unavailable
@@ -136,7 +141,7 @@ async function postContact(request,env){
   '',
   'Nombre: '+name,
   'Email: '+email,
-  'Teléfono/WhatsApp: '+phone,
+  'Teléfono/WhatsApp: '+(phone||'No informado'),
   'Recibida: '+now,
   '',
   includeSummary?'Resumen financiero autorizado:':'La persona no autorizó compartir sus respuestas financieras.',
@@ -155,7 +160,7 @@ async function postContact(request,env){
    subject:'GAX · Nueva solicitud de reunión — '+name.replace(/[\r\n]/g,' '),
    text,html
   });
-  recordGaxEvent(env,'form_sent'); // Advisor email successfully accepted by Resend.
+  recordGaxEvent(env,'form_sent','',body.attribution); // Advisor email successfully accepted by Resend.
   // The visitor receives an acknowledgement, with their consented summary,
   // but NEVER an invented date/time or calendar booking.
   const receipt='Hola '+name+',\n\nRecibimos tu solicitud de conversación en GAX. '+
