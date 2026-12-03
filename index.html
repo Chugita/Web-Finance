@@ -1338,7 +1338,7 @@ if(!reduced&&window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
  let lastTrail=0;
  document.addEventListener('pointermove',e=>{
    if(e.pointerType&&e.pointerType!=='mouse')return;
-   if(!(e.target instanceof Element)||!e.target.closest('#inicio'))return;
+   if(!(e.target instanceof Element))return;
    if(e.timeStamp-lastTrail<40)return;
    if(e.target instanceof Element&&e.target.closest('button,a,input,select,textarea,label,.answer,.goal-config,.control,.bar-row,[role=button]'))return;
    if(portraitEl){
