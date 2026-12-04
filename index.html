@@ -861,6 +861,41 @@ header .ticker-window.gax-quote-box .ticker-unavailable{color:#9eaaa0}
 .gax-lead-consent>summary{cursor:pointer;color:var(--green);font:400 12px/1.6 var(--mono)}
 .gax-lead-consent[open]>.gax-consent-label{margin-top:14px}.gax-whatsapp-contact{display:flex;width:100%;justify-content:center;margin-top:20px;text-align:center;white-space:normal}
 @media(max-width:650px){#modal .modal-box{padding:32px 20px 24px}#modal .btn{white-space:normal;line-height:1.5}#modal .modal-box h2{padding-right:25px}}
+
+/* Section navigation: quotes, section links, planning request, language. */
+:root{--gax-header-height:82px}
+header{grid-template-columns:105px minmax(120px,1fr) auto auto;gap:18px;padding-left:2.5%;padding-right:2.5%}
+.section-nav-links{display:flex;align-items:center;gap:16px}
+.section-nav-links a{font:400 11px var(--mono);white-space:nowrap;color:var(--muted);padding:12px 0;transition:color .2s}
+.section-nav-links a:hover,.section-nav-links a:focus-visible{color:var(--green)}
+.section-nav-toggle{display:none}
+header .nav-actions{align-items:center}
+header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
+#capacidad,#objetivos,#metodo,#asesor{scroll-margin-top:calc(var(--gax-header-height) + 22px)}
+@media(max-width:1100px){
+ header{grid-template-columns:minmax(0,1fr) auto;justify-content:stretch;gap:7px 12px;padding:9px 18px}
+ header .brand{grid-column:1;grid-row:1}
+ header .brand img{max-width:86px;height:24px}
+ header .nav-info{display:contents}
+ header .clock{display:none}
+ header .ticker-window.gax-quote-box{grid-column:1/-1;grid-row:2;height:31px;padding:5px 0}
+ header .nav-actions{grid-column:2;grid-row:1;justify-self:end;gap:7px}
+ header .nav-actions .btn{display:inline-flex;padding:10px 12px;font-size:9px}
+ header .lang{padding:10px;font-size:9px}
+ .section-nav{grid-column:1/-1;grid-row:3;min-width:0;border-top:1px solid var(--line)}
+ .section-nav-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;padding:9px 0;color:var(--green);background:transparent;font:400 11px var(--mono)}
+ .section-nav-links{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:0 0 7px}
+ .section-nav.is-open .section-nav-links{display:grid}
+ .section-nav-links a{padding:11px 0;border-top:1px solid var(--line)}
+}
+@media(max-width:400px){
+ header{padding:8px 12px 5px;column-gap:8px}
+ header .brand img{max-width:64px;height:21px}
+ header .nav-actions{gap:5px}
+ header .nav-actions .btn{padding:10px 8px;font-size:8px}
+ header .lang{padding:10px 7px;font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -901,9 +936,18 @@ header .ticker-window.gax-quote-box .ticker-unavailable{color:#9eaaa0}
             </div>
         </div>
     </div>
+    <nav class="section-nav" aria-label="Secciones de GAX">
+        <button class="section-nav-toggle" id="sectionNavToggle" type="button" aria-expanded="false" aria-controls="sectionNavLinks">Menú <span aria-hidden="true">＋</span></button>
+        <div class="section-nav-links" id="sectionNavLinks">
+            <a href="#capacidad" id="navSimulator">Simulador</a>
+            <a href="#objetivos" id="navGoals">Objetivos</a>
+            <a href="#metodo" id="navMethod">Método GAX</a>
+            <a href="#asesor" id="navContact">Contacto</a>
+        </div>
+    </nav>
     <div class="nav-actions">
-        <button class="lang" id="langBtn" type="button">ES / EN</button>
         <button class="btn" type="button" data-open-modal id="navBtnMeeting">SOLICITAR PLANIFICACIÓN ↗</button>
+        <button class="lang" id="langBtn" type="button">ES / EN</button>
     </div>
 
 </header>
@@ -1838,6 +1882,9 @@ function setGaxLanguage(next){
         if(htmlKeys.has(key))el.innerHTML=value;
         else el.textContent=value;
     }
+    const navText=next==='en'?['Simulator','Goals','GAX Method','Contact']:['Simulador','Objetivos','Método GAX','Contacto'];
+    ['navSimulator','navGoals','navMethod','navContact'].forEach((id,i)=>{$(id).textContent=navText[i]});
+    $('sectionNavToggle').firstChild.textContent=next==='en'?'Menu ':'Menú ';
     $('langBtn').textContent=next==='es'?'ES / EN':'EN / ES';
     $('langBtn').setAttribute('aria-label',next==='es'?'Switch to English':'Cambiar a español');
     $('langBtn').setAttribute('aria-pressed',String(next==='en'));
@@ -3145,5 +3192,18 @@ window.addEventListener('DOMContentLoaded',initBeeAcrossPage,{once:true});
 
 <!-- Anonymous interaction counts: works only with /api/gax-event on production Worker. -->
 <script src="/gax-analytics.js?v=20261202-conversion-v2" defer></script>
+
+<script>
+(function(){
+ const header=document.querySelector('header'),nav=document.querySelector('.section-nav'),toggle=document.getElementById('sectionNavToggle');
+ function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.lastElementChild.textContent=open?'−':'＋'}
+ toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setOpen(false)));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('is-open')){setOpen(false);toggle.focus()}});
+ function updateHeight(){document.documentElement.style.setProperty('--gax-header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}
+ new ResizeObserver(updateHeight).observe(header);updateHeight();
+})();
+</script>
+
 </body>
 </html>
