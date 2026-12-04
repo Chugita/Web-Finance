@@ -902,22 +902,10 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
  header .lang{padding:10px 7px;font-size:8px}
 }
 
-.market-categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.market-categories button{min-height:42px;padding:10px 18px;border:1px solid rgba(205,220,211,.22);border-radius:8px;background:rgba(230,240,235,.045);color:var(--fg);font:400 12px var(--mono);transition:background .2s,border-color .2s}
-.market-categories button:hover,.market-categories button[aria-pressed=true]{background:rgba(112,189,140,.16);border-color:var(--green);color:var(--green)}
-@media(max-width:650px){.market-categories{display:grid;grid-template-columns:1fr 1fr;gap:7px}.market-categories button{padding:10px 8px}}
-/* Organized market watchlist in a neutral glass surface. */
-.market-band{padding:46px 0;background:transparent}
-.market-band-head{align-items:center;margin-bottom:20px;gap:18px}
-.market-band h2{font:500 clamp(23px,3vw,32px)/1.25 var(--mono);margin-top:10px}
-.market-band-head>p{max-width:330px;text-align:right}
-.market-glass{padding:22px;border:1px solid rgba(205,220,211,.22);border-radius:18px;background:linear-gradient(135deg,rgba(235,245,239,.075),rgba(165,185,173,.025));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 36px rgba(0,0,0,.2)}
-.market-band #gaxIndexWidget{min-height:calc(var(--market-widget-height,330px) + 32px);width:100%}
-.market-band .tradingview-widget-copyright{padding-top:10px;text-align:right}
-.market-band .market-context{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:11px;line-height:1.8}
-.market-band details{padding:15px 0 0;margin-top:10px}
-@media(max-width:650px){.market-band{padding:30px 0}.market-band-head{display:block}.market-band-head>p{text-align:left;margin-top:12px}.market-glass{padding:12px;border-radius:12px}.market-band #gaxIndexWidget{min-height:calc(var(--market-widget-height,330px) + 32px)}.market-band .tradingview-widget-copyright{text-align:left}}
-
+.market-band{padding:20px 0}
+.market-band-head{margin-bottom:10px}
+.market-band #gaxIndexWidget{padding:10px 12px;border:1px solid rgba(205,220,211,.18);border-radius:10px;background:linear-gradient(135deg,rgba(235,245,239,.055),rgba(165,185,173,.02));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.market-band .tradingview-widget-copyright{padding-top:4px}
 </style>
 </head>
 <body>
@@ -993,14 +981,10 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 
 <aside class="market-band" id="mercados" aria-labelledby="marketHeading">
  <div class="wrap">
-  <div class="market-band-head"><div><span class="micro">GAX / MERCADOS</span><h2 id="marketHeading">Principales mercados</h2></div><p id="marketDataNote">Índices, CEDEARs y bonos. Datos con posible demora.</p></div>
-  <div class="market-glass">
-  <div class="market-categories" role="group" aria-label="Categorías de mercados"><button type="button" data-market-group="0" aria-pressed="true">Globales</button><button type="button" data-market-group="1" aria-pressed="false">CEDEARs</button><button type="button" data-market-group="2" aria-pressed="false">Argentina</button><button type="button" data-market-group="3" aria-pressed="false">Bonos</button></div>
+  <div class="market-band-head"><h2 id="marketHeading">Principales mercados</h2><p id="marketDataNote">Índices, oro, CEDEAR SPY y bonos en ARS. Datos con posible demora.</p></div>
   <div class="tradingview-widget-container" id="gaxIndexWidget">
    <div class="tradingview-widget-container__widget"></div>
-   <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer"><span id="marketSourceLink">Mercados por TradingView</span></a></div>
-  </div>
-  <p class="market-context" id="marketContext">Elegí una categoría para comparar precios y variaciones. Los CEDEARs cotizan en pesos; no son el precio de la acción en EE. UU. AL30 y GD30 muestran precios en pesos, no rendimientos. Información orientativa, no una recomendación de inversión.</p>
+   <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener noreferrer"><span id="marketSourceLink">Mercados por TradingView</span></a></div>
   </div>
   <details><summary id="marketDetailsLabel">Cotizaciones, fuentes y horarios</summary><ul id="marketQuoteDetails"></ul><p><a href="https://www.tradingview.com/symbols/SP-IMV/" target="_blank" rel="noopener noreferrer">S&amp;P Merval (Argentina)</a></p><p id="marketDetailsNote">El horario de cada dato corresponde al proveedor. La fecha de consulta no garantiza una cotización en tiempo real.</p></details>
  </div>
@@ -1973,33 +1957,18 @@ function gaxSyncMarketLabels(){
  $('contactWhatsAppText').textContent=en?'I PREFER TO MESSAGE ON WHATSAPP ↗':'PREFIERO ESCRIBIR POR WHATSAPP ↗';
  $('contactWhatsApp').href='https://wa.me/5491161342197?text='+encodeURIComponent(en?'Hello, I would like to discuss my financial goals through GAX.':'Hola, quiero conversar sobre mis objetivos financieros a través de GAX.');
  $('marketHeading').textContent=en?'Major markets':'Principales mercados';
- document.querySelectorAll('[data-market-group]').forEach((button,i)=>{button.textContent=(en?['Global','CEDEARs','Argentina','Bonds']:['Globales','CEDEARs','Argentina','Bonos'])[i]});
- if($('gaxIndexWidget').dataset.loaded)gaxLoadIndexWidget(Number(document.querySelector('[data-market-group][aria-pressed=true]')?.dataset.marketGroup||0),true);
- $('marketDataNote').textContent=en?'Indices, CEDEARs and bonds. Data may be delayed.':'Índices, CEDEARs y bonos. Datos con posible demora.';
+ $('marketDataNote').textContent=en?'Indices, gold, SPY CEDEAR and bonds in ARS. Data may be delayed.':'Índices, oro, CEDEAR SPY y bonos en ARS. Datos con posible demora.';
  $('marketSourceLink').textContent=en?'Markets by TradingView':'Mercados por TradingView';
- $('marketContext').textContent=en?'Choose a category to compare prices and changes. CEDEARs trade in Argentine pesos, not at the US share price. AL30 and GD30 show prices in pesos, not yields. For information only, not investment advice.':'Elegí una categoría para comparar precios y variaciones. Los CEDEARs cotizan en pesos; no son el precio de la acción en EE. UU. AL30 y GD30 muestran precios en pesos, no rendimientos. Información orientativa, no una recomendación de inversión.';
  $('marketDetailsLabel').textContent=en?'Quotes, sources and timestamps':'Cotizaciones, fuentes y horarios';
  $('marketDetailsNote').textContent=en?'Each timestamp comes from its provider. A request date does not guarantee real-time quotes.':'El horario de cada dato corresponde al proveedor. La fecha de consulta no garantiza una cotización en tiempo real.';
  $('contactForm').querySelector('[name=phone]').title=en?'If you add a phone number, enter at least 7 digits':'Si agregás un teléfono, ingresá al menos 7 dígitos';
 }
-function gaxLoadIndexWidget(group=0,force=false){
- const box=$('gaxIndexWidget');if(box.dataset.loaded&&!force)return;box.dataset.loaded='true';
- const widgetHeight=group===0?330:group===1?260:190;box.style.setProperty('--market-widget-height',widgetHeight+'px');
- box.querySelector('.tradingview-widget-container__widget')?.remove();box.querySelector('iframe')?.remove();box.querySelectorAll('script').forEach(el=>el.remove());
- const mount=document.createElement('div');mount.className='tradingview-widget-container__widget';box.prepend(mount);
- const script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js';script.async=true;
- script.textContent=JSON.stringify({width:'100%',height:widgetHeight,showSymbolLogo:false,isTransparent:true,colorTheme:'dark',locale:currentLang==='en'?'en':'es',symbolsGroups:[
- {name:'Globales',symbols:[{name:'FOREXCOM:SPXUSD',displayName:'S&P 500 · CFD'},{name:'FOREXCOM:NSXUSD',displayName:'Nasdaq 100 · CFD'},{name:'FOREXCOM:DJI',displayName:'Dow Jones · CFD'},{name:'TVC:GOLD',displayName:'Oro · USD'},{name:'TVC:USOIL',displayName:'Petróleo WTI · CFD'},{name:'FX:EURUSD',displayName:'Euro / dólar'}]},
- {name:'CEDEARs · ARS',symbols:[{name:'BCBA:SPY',displayName:'SPY · S&P 500'},{name:'BCBA:QQQ',displayName:'QQQ · Nasdaq 100'},{name:'BCBA:AAPL',displayName:'AAPL · Apple'},{name:'BCBA:MSFT',displayName:'MSFT · Microsoft'}]},
- {name:'Argentina',symbols:[{name:'BCBA:GGAL',displayName:'Grupo Galicia · ARS'},{name:'BCBA:YPFD',displayName:'YPF · ARS'}]},
- {name:'Bonos',symbols:[{name:'BCBA:AL30',displayName:'AL30 · Precio en ARS'},{name:'BCBA:GD30',displayName:'GD30 · Precio en ARS'}]}
- ].filter((_,i)=>i===group)});
+function gaxLoadIndexWidget(){
+ const box=$('gaxIndexWidget');if(box.dataset.loaded)return;box.dataset.loaded='true';
+ const script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';script.async=true;
+ script.textContent=JSON.stringify({symbols:[{proName:'FOREXCOM:SPXUSD',title:'S&P 500 · CFD'},{proName:'FOREXCOM:NSXUSD',title:'Nasdaq 100 · CFD'},{proName:'FOREXCOM:DJI',title:'Dow Jones · CFD'},{proName:'TVC:GOLD',title:'Oro · USD'},{proName:'BCBA:SPY',title:'SPY · CEDEAR ARS'},{proName:'BCBA:AL30',title:'AL30 · ARS'},{proName:'BCBA:GD30',title:'GD30 · ARS'}],showSymbolLogo:false,isTransparent:true,displayMode:'adaptive',colorTheme:'dark',locale:'es'});
  box.append(script);
 }
-document.querySelectorAll('[data-market-group]').forEach(button=>button.addEventListener('click',()=>{
- document.querySelectorAll('[data-market-group]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
- gaxLoadIndexWidget(Number(button.dataset.marketGroup),true);
-}));
 window.addEventListener('DOMContentLoaded',()=>{
  if('IntersectionObserver' in window){const watch=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){gaxLoadIndexWidget();watch.disconnect();}},{rootMargin:'400px'});watch.observe($('gaxIndexWidget'));}
  else gaxLoadIndexWidget();
