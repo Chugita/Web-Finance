@@ -862,19 +862,19 @@ header .ticker-window.gax-quote-box .ticker-unavailable{color:#9eaaa0}
 .gax-lead-consent[open]>.gax-consent-label{margin-top:14px}.gax-whatsapp-contact{display:flex;width:100%;justify-content:center;margin-top:20px;text-align:center;white-space:normal}
 @media(max-width:650px){#modal .modal-box{padding:32px 20px 24px}#modal .btn{white-space:normal;line-height:1.5}#modal .modal-box h2{padding-right:25px}}
 
-/* Glass section buttons above a full-width market ticker. */
-:root{--gax-header-height:110px;--gax-header-pad:2.5vw}
-header{grid-template-columns:105px auto minmax(0,1fr) auto;gap:0 18px;padding:11px var(--gax-header-pad) 0}
+/* Glass navigation with market ticker filling the desktop header gap. */
+:root{--gax-header-height:80px;--gax-header-pad:2.5vw}
+header{grid-template-columns:105px auto minmax(120px,1fr) auto auto;gap:0 16px;padding:11px var(--gax-header-pad)}
 header .brand{grid-column:1;grid-row:1}
 header .nav-info{display:contents}
-header .clock{grid-column:2;grid-row:1;font-size:9px}
-header .ticker-window.gax-quote-box{grid-column:1/-1;grid-row:2;min-width:0;max-width:none;width:calc(100% + 2 * var(--gax-header-pad));margin:10px calc(-1 * var(--gax-header-pad)) 0;height:34px;padding:7px 0;border-top:1px solid var(--line);border-radius:0}
-.section-nav{grid-column:3;grid-row:1;justify-self:end;min-width:0}
+header .clock{grid-column:2;grid-row:1;font:400 11px var(--mono)}
+header .ticker-window.gax-quote-box{grid-column:3;grid-row:1;min-width:0;max-width:none;width:100%;margin:0;height:34px;padding:7px 0;border:0;border-radius:0}
+.section-nav{grid-column:4;grid-row:1;justify-self:end;min-width:0}
 .section-nav-links{display:flex;align-items:center;gap:8px}
 .section-nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 15px;white-space:nowrap;font:400 11px var(--mono);color:var(--fg);border:1px solid rgba(205,220,211,.22);border-radius:8px;background:linear-gradient(145deg,rgba(235,245,239,.09),rgba(165,185,173,.025));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 12px rgba(0,0,0,.12);transition:background .25s,transform .2s,box-shadow .25s,border-color .25s,color .25s}
 .section-nav-links a:hover,.section-nav-links a:focus-visible{background:var(--green);color:#07120a;border-color:var(--green);box-shadow:0 0 20px rgba(112,189,140,.5);transform:translateY(-1px)}
 .section-nav-toggle{display:none}
-header .nav-actions{grid-column:4;grid-row:1;align-items:center}
+header .nav-actions{grid-column:5;grid-row:1;align-items:center}
 header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 #capacidad,#objetivos,#metodo,#asesor{scroll-margin-top:calc(var(--gax-header-height) + 22px)}
 @media(max-width:1100px){
@@ -883,7 +883,7 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
  header .brand{grid-column:1;grid-row:1}
  header .brand img{max-width:86px;height:24px}
  header .clock{display:none}
- header .ticker-window.gax-quote-box{grid-row:3;height:31px;padding:5px 0;margin-top:0}
+ header .ticker-window.gax-quote-box{grid-column:1/-1;grid-row:3;width:calc(100% + 2 * var(--gax-header-pad));margin:0 calc(-1 * var(--gax-header-pad));height:31px;padding:5px 0;border-top:1px solid var(--line)}
  header .nav-actions{grid-column:2;grid-row:1;justify-self:end;gap:7px}
  header .nav-actions .btn{display:inline-flex;padding:10px 12px;font-size:9px}
  header .lang{padding:10px;font-size:9px}
