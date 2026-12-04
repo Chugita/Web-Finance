@@ -184,9 +184,32 @@ async function postContact(request,env){
   return json({sent:false,error:'Delivery failed'},502);
  }
 }
+
+/* Public, bounded market references. No credentials, visitor data or invented quote dates. */
+async function marketReferences(){
+ const groups=[['cedears','arg_cedears',['SPY','QQQ','DIA','GLD']],['bonds','arg_bonds',['AL30','GD30']]];
+ const results=await Promise.allSettled(groups.map(async([key,path,symbols])=>{
+  const response=await fetch('https://data912.com/live/'+path,{signal:AbortSignal.timeout(7000),cf:{cacheTtl:300,cacheEverything:true}});
+  if(!response.ok)throw new Error('Market source unavailable');
+  const data=await response.json();if(!Array.isArray(data))throw new Error('Invalid market data');
+  return [key,data.filter(row=>symbols.includes(row.symbol)&&Number.isFinite(Number(row.c))&&Number(row.c)>0).map(row=>({
+   symbol:row.symbol,c:Number(row.c),
+   pct_change:row.pct_change!==null&&row.pct_change!==undefined&&Number.isFinite(Number(row.pct_change))?Number(row.pct_change):null
+  }))];
+ }));
+ const payload={source:'Data912',quoteTimestamp:null,delayed:true};
+ for(const result of results)if(result.status==='fulfilled')payload[result.value[0]]=result.value[1];
+ if(!payload.cedears?.length&&!payload.bonds?.length)return json({error:'Market source unavailable'},503);
+ return new Response(JSON.stringify(payload),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'}});
+}
+
 export default {
  async fetch(request,env){
   const url=new URL(request.url);
+  if(url.pathname==='/api/market-references'){
+   if(request.method!=='GET')return json({error:'Method not allowed'},405);
+   return marketReferences();
+  }
   if(url.pathname==='/api/gax-event'){
    if(request.method!=='POST')return json({ok:false},405);
    return postGaxEvent(request,env);
