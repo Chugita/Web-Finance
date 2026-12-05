@@ -965,7 +965,7 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
             <a href="#capacidad" id="navSimulator">Simulador</a>
             <a href="#objetivos" id="navGoals">Objetivos</a>
             <a href="#metodo" id="navMethod">Método GAX</a>
-            <a href="#asesor" id="navContact">Tu asesor</a>
+            <a href="#asesor" id="navContact">Tu Asesor</a>
         </div>
     </nav>
     <div class="nav-actions">
@@ -1897,7 +1897,7 @@ function setGaxLanguage(next){
         if(htmlKeys.has(key))el.innerHTML=value;
         else el.textContent=value;
     }
-    const navText=next==='en'?['Simulator','Goals','GAX Method','Your advisor']:['Simulador','Objetivos','Método GAX','Tu asesor'];
+    const navText=next==='en'?['Simulator','Goals','GAX Method','Your advisor']:['Simulador','Objetivos','Método GAX','Tu Asesor'];
     ['navSimulator','navGoals','navMethod','navContact'].forEach((id,i)=>{$(id).textContent=navText[i]});
     $('sectionNavToggle').firstChild.textContent=next==='en'?'Menu ':'Menú ';
     $('langBtn').textContent=next==='es'?'ES / EN':'EN / ES';
