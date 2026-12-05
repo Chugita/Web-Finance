@@ -911,6 +911,14 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 .market-sources ul{padding-left:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin:14px 0}
 .market-sources a{text-decoration:underline}
 @media(max-width:650px){.market-sources ul{grid-template-columns:1fr}}
+/* Mobile: all four section links stay visible between actions and quotes. */
+@media(max-width:1100px){
+ .section-nav-toggle{display:none}
+ .section-nav .section-nav-links,.section-nav.is-open .section-nav-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 0}
+ .section-nav-links a{min-width:0;min-height:42px;padding:9px 3px;font-size:10px;letter-spacing:-.02em;white-space:nowrap}
+}
+@media(max-width:360px){.section-nav .section-nav-links{gap:4px}.section-nav-links a{font-size:9px;padding:9px 2px}}
+
 </style>
 </head>
 <body>
