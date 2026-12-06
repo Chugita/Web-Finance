@@ -24,7 +24,7 @@
   try{fetch('/api/gax-event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,label,attribution}),keepalive:true,credentials:'same-origin'}).catch(()=>{})}catch{}
  }
  track('page_view');
- const sourceLabel=el=>el?.id==='navBtnMeeting'?'nav':el?.id==='mobileMeetingButton'?'floating':el?.id==='tCloseBtn'?'closing':el?.closest('#methodModal')?'method':'other';
+ const sourceLabel=el=>['diagnostic','capacity','goals'].includes(el?.dataset?.consultContext)?el.dataset.consultContext:el?.id==='navBtnMeeting'?'nav':el?.id==='mobileMeetingButton'?'floating':el?.id==='tCloseBtn'?'closing':el?.closest('#methodModal')?'method':'other';
  document.addEventListener('click',event=>{
   const target=event.target;if(!(target instanceof Element))return;
   const opener=target.closest('[data-open-modal]');if(opener)track('meeting_opened',sourceLabel(opener));

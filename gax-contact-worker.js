@@ -42,7 +42,7 @@ const GAX_ALLOWED_EVENTS=new Set([
  'meeting_opened','form_started','form_sent','form_edit_started','form_submit_attempt','form_validation_blocked','form_send_failed','form_client_confirmed','whatsapp_clicked','email_fallback_clicked'
 ]);
 const GAX_ALLOWED_LABELS=new Set([
- '1','2','3','4','nav','floating','closing','method','other','','advisor','contact','name','email','phone','consent','validation','rate_limit','service','server','network','timeout','outcome_unknown'
+ '1','2','3','4','nav','floating','closing','diagnostic','capacity','goals','method','other','','advisor','contact','name','email','phone','consent','validation','rate_limit','service','server','network','timeout','outcome_unknown'
 ]);
 function gaxSafeAttribution(value){
  const a=value&&typeof value==='object'?value:{};

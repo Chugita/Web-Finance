@@ -919,6 +919,20 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 }
 @media(max-width:360px){.section-nav .section-nav-links{gap:4px}.section-nav-links a{font-size:9px;padding:9px 2px}}
 
+
+/* Contextual consultation steps retain the existing glass and green palette. */
+.gax-consult-step{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:12px;background:rgba(112,189,140,.035);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gax-consult-step p{margin:0;color:var(--muted);font:400 13px/1.7 var(--mono);max-width:640px}
+.gax-consult-step .btn{flex-shrink:0;max-width:100%;white-space:normal;text-align:center;line-height:1.6}
+.gax-advisor-intro{display:flex;align-items:center;gap:14px;margin:0 0 30px;max-width:780px;font:400 12px/1.7 var(--mono)}
+.gax-advisor-intro img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.gax-advisor-intro strong,.gax-advisor-intro span,.gax-advisor-intro a{display:block}
+.gax-advisor-intro span{color:var(--muted)}.gax-advisor-intro a{color:var(--green)}
+.gax-meeting-expectation summary{cursor:pointer;color:var(--green)}
+.gax-meeting-expectation{font:400 12px/1.7 var(--mono);color:var(--muted);margin:-10px 0 22px}
+.gax-floating-meeting{width:auto;gap:8px;border-radius:28px;padding:10px 14px}
+#floatingConsultLabel{font:600 11px var(--mono);position:relative;z-index:1}
+@media(max-width:650px){.gax-consult-step{align-items:stretch;flex-direction:column;padding:18px}.gax-consult-step .btn,.gax-result-actions .btn{white-space:normal;text-align:center;line-height:1.6}.gax-result-actions{flex-direction:column;align-items:stretch}.gax-consult-step p{font-size:12px}}
 </style>
 </head>
 <body>
@@ -996,8 +1010,8 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 
 <section class="section" id="diagnostico">
     <div class="wrap">
-        <div class="section-label"><span class="micro" id="tDiagMicro1">01 / DIAGNÓSTICO FINANCIERO</span><span class="micro muted" id="tDiagMicro2">4 PREGUNTAS · SIN REGISTRO</span></div>
-        <div class="diag-head">
+        <div class="section-label"><span class="micro" id="tDiagMicro1">01 / ORIENTACIÓN FINANCIERA</span><span class="micro muted" id="tDiagMicro2">4 PREGUNTAS · SIN REGISTRO</span></div>
+        <div class="gax-advisor-intro"><img src="juan-patt.webp" alt="" width="48" height="48" loading="lazy"><div><strong>Juan Martín Patt Llano</strong><span id="advisorIntro" data-copy-es="Lic. en Administración (UCA) · Más de 10 años de trayectoria. Te acompaño a ordenar tus finanzas y definir tus próximos pasos." data-copy-en="Business Administration graduate (UCA) · Over 10 years of experience. I help you organize your finances and define your next steps." >Lic. en Administración (UCA) · Más de 10 años de trayectoria. Te acompaño a ordenar tus finanzas y definir tus próximos pasos.</span><a href="#asesor" data-copy-es="Conocé a tu asesor ↗" data-copy-en="Meet your advisor ↗">Conocé a tu asesor ↗</a></div></div><div class="diag-head">
             <h2 id="tDiagTitle">Descubrí tu punto de partida financiero.</h2>
             <p class="section-lead" id="tDiagLead">Respondé 4 preguntas breves para identificar tus prioridades y descubrir qué podés hacer a continuación. Sin registro.</p>
         </div>
@@ -1025,7 +1039,7 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
                 <p id="diagNextDesc">Veamos cuánto podrías ahorrar y qué necesitás para acercarte a tus objetivos.</p>
             </div>
             <p class="small-note" id="tResNote">Esta es una orientación preliminar basada en tus respuestas, no un diagnóstico ni una recomendación financiera personalizada.</p>
-            <div class="actions"><button class="btn btn-outline" id="restart" type="button">↻ VOLVER A EMPEZAR</button><a href="#capacidad" class="btn" id="tResBtn">EXPLORAR MI CAPACIDAD →</a></div>
+            <div class="actions gax-result-actions"><button id="diagnosticConsult" data-copy-es="REVISAR MI RESULTADO CON UN ASESOR ↗" data-copy-en="REVIEW MY RESULT WITH AN ADVISOR ↗" type="button" class="btn" data-open-modal data-consult-context="diagnostic">REVISAR MI RESULTADO CON UN ASESOR ↗</button><a href="#capacidad" class="btn btn-outline" id="tResBtn">EXPLORAR MI CAPACIDAD →</a><button class="btn btn-outline" id="restart" type="button">↻ VOLVER A EMPEZAR</button></div>
         </div>
         <p class="small-note" id="tDiagFooter">TUS RESPUESTAS PERMANECEN EN ESTA PÁGINA. NO SE ENVÍAN A UN SERVIDOR.</p>
     </div>
@@ -1094,6 +1108,7 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
                 <p class="sim-comparison-footnote" id="simCompareNote">Sin invertir: suma de aportes, sin rendimiento. Invirtiendo: escenario ilustrativo con capitalización mensual. Valores nominales; no contemplan inflación, impuestos ni costos.</p>
             </div>
         </div>
+        <div class="gax-consult-step"><p id="capacityConsultDesc" data-copy-es="La proyección es un punto de partida. Revisemos qué aporte y qué plazo tienen sentido para vos." data-copy-en="This projection is a starting point. Let’s review the contribution and timeline that fit you." >La proyección es un punto de partida. Revisemos qué aporte y qué plazo tienen sentido para vos.</p><button id="capacityConsult" data-copy-es="QUIERO ARMAR MI PLAN DE AHORRO ↗" data-copy-en="BUILD MY SAVINGS PLAN ↗" type="button" class="btn" data-open-modal data-consult-context="capacity">QUIERO ARMAR MI PLAN DE AHORRO ↗</button></div>
     </div>
 </section>
 
@@ -1190,8 +1205,7 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
             </div>
             <p class="small-note" id="goalDisclaimer">CÁLCULO ILUSTRATIVO EN USD, CON TASA NOMINAL ANUAL HIPOTÉTICA DEL 5,5% Y CAPITALIZACIÓN MENSUAL. SIN IMPUESTOS, COMISIONES, INFLACIÓN NI VARIACIONES DE MERCADO. NO GARANTIZA RESULTADOS. NO SE ENVÍA INFORMACIÓN AUTOMÁTICAMENTE.</p>
         </div>
-
-
+        <div class="gax-consult-step"><p id="goalsConsultDesc" data-copy-es="Tus objetivos merecen un plan propio. Podemos revisar prioridades, plazos y alternativas en una primera conversación." data-copy-en="Your goals deserve a personal plan. We can review priorities, timelines and alternatives in a first conversation." >Tus objetivos merecen un plan propio. Podemos revisar prioridades, plazos y alternativas en una primera conversación.</p><button id="goalsConsult" data-copy-es="QUIERO ARMAR UN PLAN PARA MIS OBJETIVOS ↗" data-copy-en="BUILD A PLAN FOR MY GOALS ↗" type="button" class="btn" data-open-modal data-consult-context="goals">QUIERO ARMAR UN PLAN PARA MIS OBJETIVOS ↗</button></div>
     </div>
 </section>
 
@@ -1315,6 +1329,7 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 
 <button type="button" class="gax-floating-meeting" id="mobileMeetingButton" data-open-modal aria-label="Solicitar reunión con GAX" title="Solicitar reunión" aria-haspopup="dialog">
     <span class="gax-floating-icon-crop" aria-hidden="true"><img class="gax-floating-logo" src="gax-logo.png" alt=""></span>
+    <span id="floatingConsultLabel" data-copy-es="Consultar" data-copy-en="Ask me" >Consultar</span>
 </button>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-box">
@@ -1322,11 +1337,12 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
         <span class="micro" id="tModalMicro">GAX / CONTACTO</span>
         <h2 id="modalTitle">Hablemos de tus objetivos</h2>
         <p id="tModalDesc" style="color:var(--muted);margin-bottom:24px;font-family:var(--mono)">Contame qué querés planificar. Dejá tu nombre y correo y te voy a contactar para coordinar una primera conversación.</p>
+        <details class="gax-meeting-expectation"><summary data-copy-es="¿Cómo sigue la consulta?" data-copy-en="What happens next?">¿Cómo sigue la consulta?</summary><p id="meetingExpectation" data-copy-es="Primero revisamos tu situación y tus prioridades. Luego evaluamos qué información falta y cuáles pueden ser los próximos pasos. Al enviar, recibo tu consulta y te contacto para coordinar; no se reserva una reunión automáticamente." data-copy-en="First we review your situation and priorities. Then we consider what information is missing and possible next steps. When you send, I receive your request and contact you to coordinate; no meeting is booked automatically.">Primero revisamos tu situación y tus prioridades. Luego evaluamos qué información falta y cuáles pueden ser los próximos pasos. Al enviar, recibo tu consulta y te contacto para coordinar; no se reserva una reunión automáticamente.</p></details>
         <form id="contactForm" novalidate>
             <label class="field"><span id="tField1">TU NOMBRE (OBLIGATORIO)</span><input name="name" autocomplete="name" minlength="2" maxlength="120" required></label>
             <label class="field"><span id="tField2">CORREO ELECTRÓNICO (OBLIGATORIO)</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
             <label class="field"><span id="tField3">TELÉFONO / WHATSAPP (OPCIONAL)</span><input type="tel" name="phone" autocomplete="tel" minlength="7" maxlength="40" pattern="(?:[^0-9]*[0-9]){7,}[^0-9]*" title="Si agregás un teléfono, ingresá al menos 7 dígitos"></label>
-            <details class="gax-lead-consent"><summary id="financialSummaryToggle">Compartir mi resumen financiero (opcional)</summary>
+            <details class="gax-lead-consent"><summary id="financialSummaryToggle">¿Querés que revise tus respuestas antes de conversar? (opcional)</summary>
                 <label class="gax-consent-label"><input type="checkbox" id="shareFinancialSummary" name="shareSummary"><span id="shareSummaryText">También quiero compartir mis respuestas y proyecciones financieras para preparar la reunión.</span></label>
                 <details id="leadSummaryDetails"><summary id="leadSummaryToggle">Ver qué información se incluiría</summary><div id="leadSummaryPreview" class="gax-lead-preview">—</div></details>
             </details>
@@ -1557,7 +1573,7 @@ const dict = {
         tHeroDesc: "Transformá lo que construís hoy en el patrimonio y la tranquilidad que querés para mañana.",
         tHeroBtn: "DESCUBRÍ TU PUNTO DE PARTIDA ↗",
         tScrollCue: "↓ EXPLORAR",
-        tDiagMicro1: "01 / DIAGNÓSTICO FINANCIERO",
+        tDiagMicro1: "01 / ORIENTACIÓN FINANCIERA",
         tDiagMicro2: "4 PREGUNTAS · SIN REGISTRO",
         tDiagTitle: "Descubrí tu punto de partida financiero.",
         tDiagLead: "Respondé 4 preguntas breves para identificar tus prioridades y descubrir qué podés hacer a continuación. Sin registro.",
@@ -1845,8 +1861,8 @@ function renderResult(){
     $('resultAdvice').textContent=(currentLang==='es'?'PRÓXIMO PASO: ':'NEXT STEP: ')+getObsTips()[answers[3]]+' '+(currentLang==='es'?'Considerá tu horizonte (':'Consider your horizon (')+getQuestions()[2].options[answers[2]][0].toLowerCase()+') '+(currentLang==='es'?'al definir el plan.':'when defining the plan.');
     $('diagNextLabel').textContent=currentLang==='es'?'TU PRÓXIMO PASO':'YOUR NEXT STEP';
     $('diagNextDesc').textContent=currentLang==='es'
-        ?'Ahora veamos cuánto podrías ahorrar cada mes y cómo acercarte a tus objetivos.'
-        :'Now let’s see how much you could save each month and what it would take to reach your goals.';
+        ?'Podemos revisar esta orientación juntos y profundizar en tus prioridades para preparar un diagnóstico personal. Si preferís, primero explorá tu capacidad de ahorro.'
+        :'We can review this initial guidance together and explore your priorities for a personal assessment. Or first explore your savings capacity.';
     gaxRefreshPersonalization();
 }
 $('prevQuestion').addEventListener('click',()=>{
@@ -1947,6 +1963,7 @@ function setGaxLanguage(next){
       ?'Autorizo a que me contacten por los datos que proporcioné para responder a esta consulta.'
       :'I agree to be contacted using the details I provided about this request.';
     if($('methodModal')?.classList.contains('open') && activeMethodKey) renderMethodDetails(activeMethodKey);
+    gaxSyncConsultCopy();
     gaxSyncCurrencyNote();
     gaxSyncMarketLabels();
 }
@@ -2473,7 +2490,26 @@ function gaxSyncLeadSummary(){
  const preview=$('leadSummaryPreview');
  if(preview)preview.textContent=gaxFinancialSummary();
 }
-function openModal(){
+
+function gaxSyncConsultCopy(){
+ const en=currentLang==='en';
+ document.querySelectorAll('[data-copy-es]').forEach(el=>{el.textContent=el.dataset[en?'copyEn':'copyEs']});
+ const context=$('modal').dataset.consultContext||'general';
+ const titles=en
+  ?{general:'Let’s talk about your goals',diagnostic:'Let’s review your result',capacity:'Let’s build your savings plan',goals:'Let’s talk about your goals'}
+  :{general:'Hablemos de tus objetivos',diagnostic:'Revisemos tu resultado',capacity:'Armemos tu plan de ahorro',goals:'Hablemos de tus objetivos'};
+ $('modalTitle').textContent=titles[context]||titles.general;
+ $('tModalDesc').textContent=en
+  ?'Leave your name and email. I’m Juan Martín and I’ll contact you to coordinate. No commitment to purchase.'
+  :'Dejá tu nombre y correo. Soy Juan Martín y te contacto para coordinar. Sin compromiso de contratación.';
+ $('financialSummaryToggle').textContent=en?'Would you like me to review your answers beforehand? (optional)':'¿Querés que revise tus respuestas antes de conversar? (opcional)';
+ $('mobileMeetingButton').setAttribute('aria-label',en?'Ask Juan Martín about your financial goals':'Consultar con Juan Martín sobre tus objetivos');
+}
+
+function openModal(context='general'){
+ $('modal').dataset.consultContext=context;
+ gaxSyncConsultCopy();
+ $('modal').querySelector('.modal-box').scrollTop=0;
  modalFocus=document.activeElement;
  // Clear a previous result or fallback link, but preserve an in-flight request.
  if(!$('tModalBtn').disabled){
@@ -2499,7 +2535,7 @@ function closeModal(){
 document.querySelectorAll('[data-open-modal]').forEach(button=>{
  button.addEventListener('click',()=>{
   if(button.id==='mobileMeetingButton')button.classList.add('is-lit');
-  openModal();
+  openModal(button.dataset.consultContext||'general');
  });
 });
 document.addEventListener('keydown',event=>{
@@ -3216,7 +3252,7 @@ window.addEventListener('DOMContentLoaded',initBeeAcrossPage,{once:true});
 </script>
 
 <!-- Anonymous interaction counts: works only with /api/gax-event on production Worker. -->
-<script src="/gax-analytics.js?v=20261202-conversion-v2" defer></script>
+<script src="/gax-analytics.js?v=20261205-consult-context" defer></script>
 
 <script>
 (function(){
