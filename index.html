@@ -924,14 +924,14 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 .gax-consult-step{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:12px;background:rgba(112,189,140,.035);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .gax-consult-step p{margin:0;color:var(--muted);font:400 13px/1.7 var(--mono);max-width:640px}
 .gax-consult-step .btn{flex-shrink:0;max-width:100%;white-space:normal;text-align:center;line-height:1.6}
-.gax-advisor-intro{display:flex;align-items:center;gap:14px;margin:0 0 30px;max-width:780px;font:400 12px/1.7 var(--mono)}
-.gax-advisor-intro img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0}
-.gax-advisor-intro strong,.gax-advisor-intro span,.gax-advisor-intro a{display:block}
-.gax-advisor-intro span{color:var(--muted)}.gax-advisor-intro a{color:var(--green)}
+
+
+
+
 .gax-meeting-expectation summary{cursor:pointer;color:var(--green)}
 .gax-meeting-expectation{font:400 12px/1.7 var(--mono);color:var(--muted);margin:-10px 0 22px}
-.gax-floating-meeting{width:auto;gap:8px;border-radius:28px;padding:10px 14px}
-#floatingConsultLabel{font:600 11px var(--mono);position:relative;z-index:1}
+
+
 @media(max-width:650px){.gax-consult-step{align-items:stretch;flex-direction:column;padding:18px}.gax-consult-step .btn,.gax-result-actions .btn{white-space:normal;text-align:center;line-height:1.6}.gax-result-actions{flex-direction:column;align-items:stretch}.gax-consult-step p{font-size:12px}}
 </style>
 </head>
@@ -1011,7 +1011,7 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 <section class="section" id="diagnostico">
     <div class="wrap">
         <div class="section-label"><span class="micro" id="tDiagMicro1">01 / ORIENTACIÓN FINANCIERA</span><span class="micro muted" id="tDiagMicro2">4 PREGUNTAS · SIN REGISTRO</span></div>
-        <div class="gax-advisor-intro"><img src="juan-patt.webp" alt="" width="48" height="48" loading="lazy"><div><strong>Juan Martín Patt Llano</strong><span id="advisorIntro" data-copy-es="Lic. en Administración (UCA) · Más de 10 años de trayectoria. Te acompaño a ordenar tus finanzas y definir tus próximos pasos." data-copy-en="Business Administration graduate (UCA) · Over 10 years of experience. I help you organize your finances and define your next steps." >Lic. en Administración (UCA) · Más de 10 años de trayectoria. Te acompaño a ordenar tus finanzas y definir tus próximos pasos.</span><a href="#asesor" data-copy-es="Conocé a tu asesor ↗" data-copy-en="Meet your advisor ↗">Conocé a tu asesor ↗</a></div></div><div class="diag-head">
+        <div class="diag-head">
             <h2 id="tDiagTitle">Descubrí tu punto de partida financiero.</h2>
             <p class="section-lead" id="tDiagLead">Respondé 4 preguntas breves para identificar tus prioridades y descubrir qué podés hacer a continuación. Sin registro.</p>
         </div>
@@ -1329,7 +1329,6 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 
 <button type="button" class="gax-floating-meeting" id="mobileMeetingButton" data-open-modal aria-label="Solicitar reunión con GAX" title="Solicitar reunión" aria-haspopup="dialog">
     <span class="gax-floating-icon-crop" aria-hidden="true"><img class="gax-floating-logo" src="gax-logo.png" alt=""></span>
-    <span id="floatingConsultLabel" data-copy-es="Consultar" data-copy-en="Ask me" >Consultar</span>
 </button>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-box">
