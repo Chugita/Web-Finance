@@ -933,6 +933,15 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 
 
 @media(max-width:650px){.gax-consult-step{align-items:stretch;flex-direction:column;padding:18px}.gax-consult-step .btn,.gax-result-actions .btn{white-space:normal;text-align:center;line-height:1.6}.gax-result-actions{flex-direction:column;align-items:stretch}.gax-consult-step p{font-size:12px}}
+
+/* Compact categories keep the complete market feed navigable. */
+header .ticker-window.gax-quote-box{display:flex;align-items:center;gap:8px}
+.ticker-viewport{overflow:hidden;flex:1;min-width:0}
+#marketCategory{flex:0 1 95px;min-width:70px;width:95px;max-width:28%;font:400 10px var(--mono);color:var(--fg);background:rgba(18,27,22,.9);border:1px solid var(--line);border-radius:6px;padding:4px 3px;cursor:pointer;z-index:1}
+#marketCategory option{background:#101713;color:#e5eee8}
+.ticker-flat{color:var(--muted);font-size:.7rem}
+header .ticker-window.gax-quote-box:focus-within .ticker-track{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.ticker-viewport{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -968,9 +977,9 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
     <div class="nav-info">
         <span class="clock"><span class="dot"></span><span id="liveTimeDisplay" class="pixel">BUE --:--:-- HS</span></span>
         <div class="ticker-window gax-quote-box" aria-label="Dólares y mercados">
-            <div class="ticker-track" id="tickerTrack" role="status" aria-live="off">
+            <select id="marketCategory" aria-label="Filtrar cotizaciones por categoría"><option value="principales">Principales</option><option value="all">Todos</option><option value="dolares">Dólares y riesgo país</option><option value="indices">Índices</option><option value="adrs">Argentina · ADRs</option><option value="eeuu">Acciones EE.UU.</option><option value="cedears">CEDEARs</option><option value="bonos">Bonos y ETFs</option><option value="tasas">Tasas EE.UU.</option><option value="monedas">Monedas</option><option value="materias">Commodities</option><option value="cripto">Cripto</option></select><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack" role="status" aria-live="off">
                 <div class="ticker-item"><span class="ticker-symbol">CARGANDO MERCADOS…</span></div>
-            </div>
+            </div></div>
         </div>
     </div>
     <nav class="section-nav" aria-label="Secciones de GAX">
@@ -1323,7 +1332,7 @@ header .nav-actions .btn{white-space:nowrap;padding:12px 14px;font-size:9px}
 </main>
 
 <footer>
- <div class="wrap"><details class="market-sources"><summary id="marketDetailsLabel">Cotizaciones, fuentes y horarios</summary><ul id="marketQuoteDetails"></ul><p id="marketDetailsNote">Datos orientativos con posible demora. Data912 no informa la fecha de cada cotización: no se presentan como tiempo real. Los CEDEARs y los bonos se muestran en ARS; SPY, QQQ, DIA y GLD son CEDEARs, no los índices ni el oro al contado.</p><p>Fuentes: <a href="https://dolarapi.com/" target="_blank" rel="noopener noreferrer">DolarAPI</a> · <a href="https://monedapi.ar/" target="_blank" rel="noopener noreferrer">MonedAPI</a> · <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer">CoinGecko</a> · <a href="https://data912.com/" target="_blank" rel="noopener noreferrer">Data912</a></p></details></div>
+ <div class="wrap"><details class="market-sources"><summary id="marketDetailsLabel">Cotizaciones, fuentes y horarios</summary><ul id="marketQuoteDetails"></ul><p id="marketDetailsNote">Datos orientativos con posible demora. ABAX Finance aporta referencias globales de Yahoo Finance y el Merval de BYMA. Se muestra la fecha de cada dato; la hora de consulta no reemplaza la de cotización. Tasas en % y variación en puntos básicos; acciones y ADRs en USD, CEDEARs y AL30/GD30 en ARS. Los símbolos de commodities identifican futuros y sus unidades. Las tasas diarias provienen del Tesoro de EE.UU. y la Fed de Nueva York. El futuro Bund de TradingView no está disponible en esta fuente.</p><p>Fuentes: <a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed" target="_blank" rel="noopener noreferrer">U.S. Treasury</a> · <a href="https://www.newyorkfed.org/markets/reference-rates" target="_blank" rel="noopener noreferrer">New York Fed</a> · <a href="https://terminal.abaxfinance.com.ar/#global" target="_blank" rel="noopener noreferrer">ABAX Finance</a> · <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a> · <a href="https://www.byma.com.ar/" target="_blank" rel="noopener noreferrer">BYMA</a> · <a href="https://dolarapi.com/" target="_blank" rel="noopener noreferrer">DolarAPI</a> · <a href="https://monedapi.ar/" target="_blank" rel="noopener noreferrer">MonedAPI</a> · <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer">CoinGecko</a> · <a href="https://data912.com/" target="_blank" rel="noopener noreferrer">Data912</a></p></details></div>
     <div class="wrap footer"><strong>GAX.</strong><span id="tFooterText">PLANIFICACIÓN FINANCIERA / DISEÑÁ TU FUTURO</span><span class="pixel">© 2026 · Bee 3D: <a href="https://sketchfab.com/3d-models/bee-c80f9c2110c847db9375c548f14a0315" target="_blank" rel="noopener noreferrer">etro313 / Sketchfab</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · Adaptado para GAX</span></div>
 </footer>
 
@@ -1974,11 +1983,16 @@ setGaxLanguage('es');
 
 function gaxSyncMarketLabels(){
  const en=currentLang==='en';
+ const select=$('marketCategory');if(select){
+  select.setAttribute('aria-label',en?'Filter market quotes by category':'Filtrar cotizaciones por categoría');
+  const labels=en?['Main','All','USD and country risk','Indices','Argentina · ADRs','US stocks','CEDEARs','Bonds and ETFs','US yields','Currencies','Commodities','Crypto']:['Principales','Todos','Dólares y riesgo país','Índices','Argentina · ADRs','Acciones EE.UU.','CEDEARs','Bonos y ETFs','Tasas EE.UU.','Monedas','Commodities','Cripto'];
+  [...select.options].forEach((o,i)=>{o.textContent=labels[i]});
+ }
  $('financialSummaryToggle').textContent=en?'Share my financial summary (optional)':'Compartir mi resumen financiero (opcional)';
  $('contactWhatsAppText').textContent=en?'I PREFER TO MESSAGE ON WHATSAPP ↗':'PREFIERO ESCRIBIR POR WHATSAPP ↗';
  $('contactWhatsApp').href='https://wa.me/5491161342197?text='+encodeURIComponent(en?'Hello, I would like to discuss my financial goals through GAX.':'Hola, quiero conversar sobre mis objetivos financieros a través de GAX.');
  $('marketDetailsLabel').textContent=en?'Quotes, sources and timestamps':'Cotizaciones, fuentes y horarios';
- $('marketDetailsNote').textContent=en?'Indicative, potentially delayed data. Data912 does not report quote timestamps; these are not real-time quotes. CEDEARs and bonds are in ARS. SPY, QQQ, DIA and GLD are CEDEARs, not the indices or spot gold.':'Datos orientativos con posible demora. Data912 no informa la fecha de cada cotización: no se presentan como tiempo real. Los CEDEARs y los bonos se muestran en ARS; SPY, QQQ, DIA y GLD son CEDEARs, no los índices ni el oro al contado.';
+ $('marketDetailsNote').textContent=en?"Indicative, potentially delayed data. ABAX Finance supplies global Yahoo Finance references and the BYMA Merval. Quote dates are shown separately from retrieval time. Yields are percentages with changes in basis points; stocks and ADRs are in USD, CEDEARs and AL30/GD30 in ARS. Commodity symbols represent futures with explicit units. Daily rates come from the U.S. Treasury and the New York Fed. TradingView’s Bund future is unavailable in this feed.":"Datos orientativos con posible demora. ABAX Finance aporta referencias globales de Yahoo Finance y el Merval de BYMA. Se muestra la fecha de cada dato; la hora de consulta no reemplaza la de cotización. Tasas en % y variación en puntos básicos; acciones y ADRs en USD, CEDEARs y AL30/GD30 en ARS. Los símbolos de commodities identifican futuros y sus unidades. Las tasas diarias provienen del Tesoro de EE.UU. y la Fed de Nueva York. El futuro Bund de TradingView no está disponible en esta fuente.";
  $('contactForm').querySelector('[name=phone]').title=en?'If you add a phone number, enter at least 7 digits':'Si agregás un teléfono, ingresá al menos 7 dígitos';
 }
 /* CLOCK */
@@ -1992,20 +2006,613 @@ let gaxMarketFetchInProgress=false;
 const gaxArs=n=>'$'+Number(n).toLocaleString('es-AR',{maximumFractionDigits:2});
 const gaxUsd=n=>'US$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const gaxMarketSpecs=[
-  ['usd:oficial','USD OFICIAL'],
-  ['usd:blue','USD BLUE'],
-  ['usd:bolsa','USD MEP'],
-  ['usd:contadoconliqui','USD CCL'],
-  ['arg:riesgo','RIESGO PAÍS'],
-  ['crypto:bitcoin','BTC'],
-  ['crypto:ethereum','ETH'],
-  ['cedear:SPY','SPY · CEDEAR ARS'],
-  ['cedear:QQQ','QQQ · CEDEAR ARS'],
-  ['cedear:DIA','DIA · CEDEAR ARS'],
-  ['cedear:GLD','GLD · CEDEAR ARS'],
-  ['bond:AL30','AL30 · ARS'],
-  ['bond:GD30','GD30 · ARS']
+  [
+    "usd:oficial",
+    "USD OFICIAL",
+    "dolares"
+  ],
+  [
+    "usd:blue",
+    "USD BLUE",
+    "dolares"
+  ],
+  [
+    "usd:bolsa",
+    "USD MEP",
+    "dolares"
+  ],
+  [
+    "usd:contadoconliqui",
+    "USD CCL",
+    "dolares"
+  ],
+  [
+    "arg:riesgo",
+    "RIESGO PAÍS",
+    "dolares"
+  ],
+  [
+    "abax:^GSPC",
+    "S&P 500",
+    "indices"
+  ],
+  [
+    "abax:^IXIC",
+    "NASDAQ COMP.",
+    "indices"
+  ],
+  [
+    "abax:^DJI",
+    "DOW JONES",
+    "indices"
+  ],
+  [
+    "abax:^RUT",
+    "RUSSELL 2000",
+    "indices"
+  ],
+  [
+    "abax:^VIX",
+    "VIX (VOLATILIDAD)",
+    "indices"
+  ],
+  [
+    "abax:^MERV",
+    "MERVAL · BYMA",
+    "indices"
+  ],
+  [
+    "abax:^BVSP",
+    "BOVESPA",
+    "indices"
+  ],
+  [
+    "abax:^MXX",
+    "MÉXICO IPC",
+    "indices"
+  ],
+  [
+    "abax:^STOXX50E",
+    "EURO STOXX 50",
+    "indices"
+  ],
+  [
+    "abax:^GDAXI",
+    "DAX",
+    "indices"
+  ],
+  [
+    "abax:^FTSE",
+    "FTSE 100",
+    "indices"
+  ],
+  [
+    "abax:^N225",
+    "NIKKEI 225",
+    "indices"
+  ],
+  [
+    "abax:^HSI",
+    "HANG SENG",
+    "indices"
+  ],
+  [
+    "abax:000001.SS",
+    "SHANGHAI",
+    "indices"
+  ],
+  [
+    "abax:^GSPTSE",
+    "S&P/TSX (CANADÁ)",
+    "indices"
+  ],
+  [
+    "abax:^FCHI",
+    "CAC 40 (FRANCIA)",
+    "indices"
+  ],
+  [
+    "abax:^IBEX",
+    "IBEX 35 (ESPAÑA)",
+    "indices"
+  ],
+  [
+    "abax:FTSEMIB.MI",
+    "FTSE MIB (ITALIA)",
+    "indices"
+  ],
+  [
+    "abax:^KS11",
+    "KOSPI (COREA)",
+    "indices"
+  ],
+  [
+    "abax:^TWII",
+    "TAIEX (TAIWÁN)",
+    "indices"
+  ],
+  [
+    "abax:^AXJO",
+    "ASX 200 (AUSTRALIA)",
+    "indices"
+  ],
+  [
+    "abax:^NSEI",
+    "NIFTY 50 (INDIA)",
+    "indices"
+  ],
+  [
+    "abax:YPF",
+    "YPF · YPF",
+    "adrs"
+  ],
+  [
+    "abax:GGAL",
+    "GGAL · GALICIA",
+    "adrs"
+  ],
+  [
+    "abax:BMA",
+    "BMA · MACRO",
+    "adrs"
+  ],
+  [
+    "abax:PAM",
+    "PAM · PAMPA",
+    "adrs"
+  ],
+  [
+    "abax:VIST",
+    "VIST · VISTA",
+    "adrs"
+  ],
+  [
+    "abax:TGS",
+    "TGS · TGS",
+    "adrs"
+  ],
+  [
+    "abax:CEPU",
+    "CEPU · CENTRAL PUERTO",
+    "adrs"
+  ],
+  [
+    "abax:TEO",
+    "TEO · TELECOM",
+    "adrs"
+  ],
+  [
+    "abax:BBAR",
+    "BBAR · BBVA ARGENTINA",
+    "adrs"
+  ],
+  [
+    "abax:SUPV",
+    "SUPV · SUPERVIELLE",
+    "adrs"
+  ],
+  [
+    "abax:EDN",
+    "EDN · EDENOR",
+    "adrs"
+  ],
+  [
+    "abax:LOMA",
+    "LOMA · LOMA NEGRA",
+    "adrs"
+  ],
+  [
+    "abax:CRESY",
+    "CRESY · CRESUD",
+    "adrs"
+  ],
+  [
+    "abax:IRS",
+    "IRS · IRSA",
+    "adrs"
+  ],
+  [
+    "abax:MELI",
+    "MELI · MERCADO LIBRE",
+    "adrs"
+  ],
+  [
+    "abax:GLOB",
+    "GLOB · GLOBANT",
+    "adrs"
+  ],
+  [
+    "abax:AAPL",
+    "AAPL · APPLE",
+    "eeuu"
+  ],
+  [
+    "abax:MSFT",
+    "MSFT · MICROSOFT",
+    "eeuu"
+  ],
+  [
+    "abax:NVDA",
+    "NVDA · NVIDIA",
+    "eeuu"
+  ],
+  [
+    "abax:AMZN",
+    "AMZN · AMAZON",
+    "eeuu"
+  ],
+  [
+    "abax:GOOGL",
+    "GOOGL · ALPHABET (GOOGLE)",
+    "eeuu"
+  ],
+  [
+    "abax:META",
+    "META · META",
+    "eeuu"
+  ],
+  [
+    "abax:TSLA",
+    "TSLA · TESLA",
+    "eeuu"
+  ],
+  [
+    "abax:AVGO",
+    "AVGO · BROADCOM",
+    "eeuu"
+  ],
+  [
+    "abax:BRK-B",
+    "BRK-B · BERKSHIRE HATHAWAY",
+    "eeuu"
+  ],
+  [
+    "abax:JPM",
+    "JPM · JPMORGAN",
+    "eeuu"
+  ],
+  [
+    "abax:V",
+    "V · VISA",
+    "eeuu"
+  ],
+  [
+    "abax:MA",
+    "MA · MASTERCARD",
+    "eeuu"
+  ],
+  [
+    "abax:LLY",
+    "LLY · ELI LILLY",
+    "eeuu"
+  ],
+  [
+    "abax:UNH",
+    "UNH · UNITEDHEALTH",
+    "eeuu"
+  ],
+  [
+    "abax:JNJ",
+    "JNJ · JOHNSON & JOHNSON",
+    "eeuu"
+  ],
+  [
+    "abax:XOM",
+    "XOM · EXXON MOBIL",
+    "eeuu"
+  ],
+  [
+    "abax:CVX",
+    "CVX · CHEVRON",
+    "eeuu"
+  ],
+  [
+    "abax:WMT",
+    "WMT · WALMART",
+    "eeuu"
+  ],
+  [
+    "abax:COST",
+    "COST · COSTCO",
+    "eeuu"
+  ],
+  [
+    "abax:PG",
+    "PG · PROCTER & GAMBLE",
+    "eeuu"
+  ],
+  [
+    "abax:KO",
+    "KO · COCA-COLA",
+    "eeuu"
+  ],
+  [
+    "abax:HD",
+    "HD · HOME DEPOT",
+    "eeuu"
+  ],
+  [
+    "abax:BAC",
+    "BAC · BANK OF AMERICA",
+    "eeuu"
+  ],
+  [
+    "abax:NFLX",
+    "NFLX · NETFLIX",
+    "eeuu"
+  ],
+  [
+    "abax:AMD",
+    "AMD · AMD",
+    "eeuu"
+  ],
+  [
+    "abax:ORCL",
+    "ORCL · ORACLE",
+    "eeuu"
+  ],
+  [
+    "abax:CRM",
+    "CRM · SALESFORCE",
+    "eeuu"
+  ],
+  [
+    "abax:DIS",
+    "DIS · DISNEY",
+    "eeuu"
+  ],
+  [
+    "abax:BA",
+    "BA · BOEING",
+    "eeuu"
+  ],
+  [
+    "abax:PLTR",
+    "PLTR · PALANTIR",
+    "eeuu"
+  ],
+  [
+    "abax:DX-Y.NYB",
+    "ÍNDICE DÓLAR (DXY)",
+    "monedas"
+  ],
+  [
+    "abax:EURUSD=X",
+    "EUR/USD",
+    "monedas"
+  ],
+  [
+    "abax:GBPUSD=X",
+    "GBP/USD",
+    "monedas"
+  ],
+  [
+    "abax:BRL=X",
+    "USD/BRL",
+    "monedas"
+  ],
+  [
+    "abax:MXN=X",
+    "USD/MXN",
+    "monedas"
+  ],
+  [
+    "abax:CLP=X",
+    "USD/CLP",
+    "monedas"
+  ],
+  [
+    "abax:JPY=X",
+    "USD/JPY",
+    "monedas"
+  ],
+  [
+    "abax:CNY=X",
+    "USD/CNY",
+    "monedas"
+  ],
+  [
+    "abax:BZ=F",
+    "BRENT · US$/bbl",
+    "materias"
+  ],
+  [
+    "abax:CL=F",
+    "WTI · US$/bbl",
+    "materias"
+  ],
+  [
+    "abax:NG=F",
+    "GAS NAT. · US$/MMBtu",
+    "materias"
+  ],
+  [
+    "abax:GC=F",
+    "ORO · US$/oz",
+    "materias"
+  ],
+  [
+    "abax:SI=F",
+    "PLATA · US$/oz",
+    "materias"
+  ],
+  [
+    "abax:HG=F",
+    "COBRE · US$/lb",
+    "materias"
+  ],
+  [
+    "abax:ZS=F",
+    "SOJA · US¢/bu",
+    "materias"
+  ],
+  [
+    "abax:ZC=F",
+    "MAÍZ · US¢/bu",
+    "materias"
+  ],
+  [
+    "abax:ZW=F",
+    "TRIGO · US¢/bu",
+    "materias"
+  ],
+  [
+    "abax:BTC-USD",
+    "BTC",
+    "cripto"
+  ],
+  [
+    "abax:ETH-USD",
+    "ETH",
+    "cripto"
+  ],
+  [
+    "abax:SOL-USD",
+    "SOL",
+    "cripto"
+  ],
+  [
+    "abax:XRP-USD",
+    "XRP",
+    "cripto"
+  ],
+  [
+    "abax:^NDX",
+    "NASDAQ 100",
+    "indices"
+  ],
+  [
+    "abax:ARGT",
+    "ARGT · ETF ARGENTINA",
+    "bonos"
+  ],
+  [
+    "abax:BIL",
+    "BIL · ETF BONOS USD",
+    "bonos"
+  ],
+  [
+    "abax:SHY",
+    "SHY · ETF BONOS USD",
+    "bonos"
+  ],
+  [
+    "abax:IEF",
+    "IEF · ETF BONOS USD",
+    "bonos"
+  ],
+  [
+    "abax:TLT",
+    "TLT · ETF BONOS USD",
+    "bonos"
+  ],
+  [
+    "abax:EMB",
+    "EMB · ETF BONOS USD",
+    "bonos"
+  ],
+  [
+    "abax:LQD",
+    "LQD · ETF BONOS USD",
+    "bonos"
+  ],
+  [
+    "abax:HYG",
+    "HYG · ETF BONOS USD",
+    "bonos"
+  ],
+  [
+    "cedear:SPY",
+    "SPY · CEDEAR ARS",
+    "cedears"
+  ],
+  [
+    "cedear:QQQ",
+    "QQQ · CEDEAR ARS",
+    "cedears"
+  ],
+  [
+    "cedear:DIA",
+    "DIA · CEDEAR ARS",
+    "cedears"
+  ],
+  [
+    "cedear:GLD",
+    "GLD · CEDEAR ARS",
+    "cedears"
+  ],
+  [
+    "bond:AL30",
+    "AL30 · ARS",
+    "bonos"
+  ],
+  [
+    "bond:GD30",
+    "GD30 · ARS",
+    "bonos"
+  ],
+  [
+    "abax:UST1M",
+    "TESORO EE.UU. 1M",
+    "tasas"
+  ],
+  [
+    "abax:UST3M",
+    "TESORO EE.UU. 3M",
+    "tasas"
+  ],
+  [
+    "abax:UST6M",
+    "TESORO EE.UU. 6M",
+    "tasas"
+  ],
+  [
+    "abax:UST1Y",
+    "TESORO EE.UU. 1Y",
+    "tasas"
+  ],
+  [
+    "abax:UST2Y",
+    "TESORO EE.UU. 2Y",
+    "tasas"
+  ],
+  [
+    "abax:UST5Y",
+    "TESORO EE.UU. 5Y",
+    "tasas"
+  ],
+  [
+    "abax:UST10Y",
+    "TESORO EE.UU. 10Y",
+    "tasas"
+  ],
+  [
+    "abax:UST30Y",
+    "TESORO EE.UU. 30Y",
+    "tasas"
+  ],
+  [
+    "abax:SOFR",
+    "SOFR",
+    "tasas"
+  ],
+  [
+    "abax:EFFR",
+    "FED · TASA EFECTIVA",
+    "tasas"
+  ]
 ];
+
+const gaxPrincipalKeys=new Set(['usd:oficial','usd:blue','usd:bolsa','usd:contadoconliqui','arg:riesgo',...['^GSPC','^NDX','^DJI','^MERV','^BVSP','^VIX','GC=F','BZ=F','BTC-USD','ETH-USD'].map(x=>'abax:'+x)]);
+function gaxVisibleMarketSpecs(){
+ const group=$('marketCategory')?.value||'principales';
+ return gaxMarketSpecs.filter(([key,,category])=>group==='all'||(group==='principales'?gaxPrincipalKeys.has(key):category===group));
+}
+function gaxChangeMarketCategory(){
+ const track=$('tickerTrack');track.replaceChildren();gaxPaintMarketTicker();
+}
+$('marketCategory').addEventListener('change',gaxChangeMarketCategory);
+
 async function gaxMarketRequest(url){
   const ctl=new AbortController();
   const timeout=setTimeout(()=>ctl.abort(),8000);
@@ -2016,6 +2623,7 @@ async function gaxMarketRequest(url){
   }finally{clearTimeout(timeout)}
 }
 function gaxMarketDate(d){
+  if(typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d))return d.split('-').reverse().join('/')+' · hora no informada';
   const ms=d?Date.parse(d):NaN;
   return Number.isFinite(ms)?new Date(ms).toLocaleString('es-AR',{
     day:'2-digit',month:'2-digit',year:'numeric',
@@ -2037,27 +2645,27 @@ function gaxInitMarketTicker(){
   if(track.querySelector('.ticker-segment'))return track;
   const makeSegment=()=>{
     const el=document.createElement('div');el.className='ticker-segment';
-    for(const [key,label] of gaxMarketSpecs)el.append(gaxCreateMarketItem(key,label));
+    for(const [key,label] of gaxVisibleMarketSpecs())el.append(gaxCreateMarketItem(key,label));
     return el;
   };
   const first=makeSegment(),second=makeSegment();
   second.setAttribute('aria-hidden','true');
   track.replaceChildren(first,second);
-  const updateDuration=()=>{
-    const width=first.getBoundingClientRect().width;
-    if(width>0)track.style.setProperty('--ticker-duration',Math.max(24,width/38).toFixed(2)+'s');
-  };
-  requestAnimationFrame(updateDuration);
-  window.addEventListener('resize',updateDuration,{passive:true});
+  requestAnimationFrame(gaxTickerDuration);
   return track;
 }
+function gaxTickerDuration(){const track=$('tickerTrack'),width=track?.querySelector('.ticker-segment')?.getBoundingClientRect().width;if(width>0)track.style.setProperty('--ticker-duration',Math.max(24,width/38).toFixed(2)+'s')}
+window.addEventListener('resize',gaxTickerDuration,{passive:true});
 function gaxPaintMarketTicker(){
   const track=gaxInitMarketTicker();if(!track)return;
+  for(const [key,entry] of gaxMarketLast)if(key.startsWith('abax:')&&Date.parse(entry.date)<Date.now()-7*86400000)gaxMarketLast.delete(key);
+  requestAnimationFrame(gaxTickerDuration);
   for(const row of track.querySelectorAll('.ticker-item')){
     const entry=gaxMarketLast.get(row.dataset.key);
     const price=row.querySelector('.ticker-price');
-    const movement=row.querySelector('.ticker-up,.ticker-down');
-    price.textContent=entry?.price||'—';
+    const movement=row.querySelector('.ticker-up,.ticker-down,.ticker-flat');
+    const dated=entry?.date&&Date.now()-Date.parse(entry.date)>36*3600000;
+    price.textContent=(entry?.price||'—')+(dated?' · '+new Date(entry.date).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',timeZone:'UTC'}):'');
     price.classList.toggle('ticker-unavailable',!entry);
     row.title=entry?
       'Cotización informada · '+gaxMarketDate(entry.date)+
@@ -2065,8 +2673,9 @@ function gaxPaintMarketTicker(){
       'Sin cotización actual verificada';
     if(Number.isFinite(entry?.change)){
       movement.hidden=false;
-      movement.className=entry.change<0?'ticker-down':'ticker-up';
-      movement.textContent=(entry.change<0?'▼ ':'▲ +')+Math.abs(entry.change).toFixed(2)+'%';
+      const zero=Math.abs(entry.change)<.005;
+      movement.className=zero?'ticker-flat':entry.change<0?'ticker-down':'ticker-up';
+      movement.textContent=(zero?'• ':entry.change<0?'▼ −':'▲ +')+Math.abs(entry.change).toFixed(2)+(entry.changeKind==='pb'?' pb':'%');
     }else{
       movement.hidden=true;movement.textContent='';
     }
@@ -2086,7 +2695,7 @@ async function loadMarketTicker(){
       gaxMarketRequest('https://dolarapi.com/v1/dolares'),
       gaxMarketRequest('https://monedapi.ar/api/v2/usd'),
       gaxMarketRequest('https://monedapi.ar/api/v2/arg/riesgo'),
-      gaxMarketRequest('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true'),
+      Promise.resolve({}),
       gaxMarketRequest('/api/market-references')
     ]);
     const primary=results[0].status==='fulfilled'&&Array.isArray(results[0].value)?results[0].value:[];
@@ -2096,16 +2705,17 @@ async function loadMarketTicker(){
     ]){
       const a=primary.find(q=>q.casa===code&&Number(q.venta)>0);
       const b=backup.find(q=>q.origin===origin&&Number(q.sell)>0);
-      const rate=a?Number(a.venta):b?Number(b.sell):null;
+      const rate=b?Number(b.sell):a?Number(a.venta):null;
       if(rate!==null){
         gaxMarketLast.set('usd:'+code,{
           price:gaxArs(rate),value:rate,
-          date:a?.fechaActualizacion||b?.updatedAt||b?.lastScrapedAt||null,
-          source:a?'DolarAPI':'MonedAPI'
+          date:b?.updatedAt||a?.fechaActualizacion||null,
+          change:b&&Number(b.change?.referenceValue)>0&&b.change?.percent!==null&&b.change?.percent!==undefined&&Number.isFinite(Number(b.change.percent))?Number(b.change.percent):null,
+          source:b?'MonedAPI · variación diaria':'DolarAPI'
         });
         if(code==='oficial'){
           currentOfficialRate=rate;
-          currentOfficialRateDate=a?.fechaActualizacion||b?.updatedAt||b?.lastScrapedAt||null;
+          currentOfficialRateDate=b?.updatedAt||a?.fechaActualizacion||null;
           gaxSyncCurrencyNote();
           updateSim();
           updateTime();
@@ -2117,7 +2727,7 @@ async function loadMarketTicker(){
       const n=Number(r?.sell);
       if(Number.isFinite(n)&&n>0)gaxMarketLast.set('arg:riesgo',{
         price:Math.round(n).toLocaleString('es-AR')+' pb',
-        date:r.updatedAt||r.lastScrapedAt||null,source:'MonedAPI'
+        date:r.updatedAt||null,change:Number(r.change?.referenceValue)>0&&r.change?.percent!==null&&r.change?.percent!==undefined&&Number.isFinite(Number(r.change.percent))?Number(r.change.percent):null,source:'MonedAPI · variación diaria'
       });
     }
     if(results[3].status==='fulfilled'){
@@ -2129,6 +2739,24 @@ async function loadMarketTicker(){
           change:ch!==null&&ch!==undefined&&Number.isFinite(Number(ch))?Number(ch):null,
           date:Number(q?.last_updated_at)>0?new Date(Number(q.last_updated_at)*1000).toISOString():null,source:'CoinGecko'
         });
+      }
+    }
+
+    if(results[4].status==='fulfilled'&&Array.isArray(results[4].value?.markets)){
+      const allowed=new Set(gaxMarketSpecs.filter(x=>x[0].startsWith('abax:')).map(x=>x[0].slice(5)));
+      for(const key of [...gaxMarketLast.keys()])if(key.startsWith('abax:'))gaxMarketLast.delete(key);
+      for(const q of results[4].value.markets){
+        const value=Number(q.value),date=Date.parse(q.date);
+        if(!allowed.has(q.symbol)||!Number.isFinite(value)||value<=0||!Number.isFinite(date)||date>Date.now()+300000||date<Date.now()-7*86400000)continue;
+        const decimals=['monedas','cripto'].includes(q.group)&&value<10?4:2;
+        let price=value.toLocaleString('es-AR',{minimumFractionDigits:0,maximumFractionDigits:decimals});
+        if(q.group==='indices')price+=' pts';
+        else if(q.group==='tasas')price+='%';
+        else if(['adrs','eeuu','bonos','cripto'].includes(q.group))price='US$'+price;
+        const raw=q.changeKind==='pb'?q.changePb:q.change;
+        gaxMarketLast.set('abax:'+q.symbol,{value,price,
+          change:raw!==null&&raw!==undefined&&Number.isFinite(Number(raw))?Number(raw):null,
+          changeKind:q.changeKind,date:q.date,source:String(q.source||'ABAX Finance').slice(0,160)});
       }
     }
     // Whitelisted indicative quotes; the provider does not publish per-quote timestamps.

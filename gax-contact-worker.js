@@ -1,3 +1,4 @@
+import {loadAbaxMarkets} from './gax-market-data.js';
 /**
  * GAX contact endpoint for the EXISTING Cloudflare Worker that serves static assets.
  * Deploy as the Worker entrypoint with the existing static assets bound to env.ASSETS.
@@ -188,6 +189,7 @@ async function postContact(request,env){
 /* Public, bounded market references. No credentials, visitor data or invented quote dates. */
 async function marketReferences(){
  const groups=[['cedears','arg_cedears',['SPY','QQQ','DIA','GLD']],['bonds','arg_bonds',['AL30','GD30']]];
+ const marketsPromise=loadAbaxMarkets().catch(()=>[]);
  const results=await Promise.allSettled(groups.map(async([key,path,symbols])=>{
   const response=await fetch('https://data912.com/live/'+path,{signal:AbortSignal.timeout(7000),cf:{cacheTtl:300,cacheEverything:true}});
   if(!response.ok)throw new Error('Market source unavailable');
@@ -197,9 +199,9 @@ async function marketReferences(){
    pct_change:row.pct_change!==null&&row.pct_change!==undefined&&Number.isFinite(Number(row.pct_change))?Number(row.pct_change):null
   }))];
  }));
- const payload={source:'Data912',quoteTimestamp:null,delayed:true};
+ const payload={source:'ABAX Finance / Yahoo Finance / Data912',quoteTimestamp:null,delayed:true,markets:await marketsPromise};
  for(const result of results)if(result.status==='fulfilled')payload[result.value[0]]=result.value[1];
- if(!payload.cedears?.length&&!payload.bonds?.length)return json({error:'Market source unavailable'},503);
+ if(!payload.cedears?.length&&!payload.bonds?.length&&!payload.markets?.length)return json({error:'Market source unavailable'},503);
  return new Response(JSON.stringify(payload),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'}});
 }
 
