@@ -4,7 +4,7 @@ const ABAX_URL="https://script.google.com/macros/s/AKfycbwdgSrbqH-YubWbkqy9rL3_a
 const EXTRA=[['^NDX','Nasdaq 100','indices'],['ARGT','ETF Argentina ARGT','bonos'],['BIL','ETF T-Bills BIL','bonos'],['SHY','ETF Tesoro 1–3 años SHY','bonos'],['IEF','ETF Tesoro 7–10 años IEF','bonos'],['TLT','ETF Tesoro +20 años TLT','bonos'],['EMB','ETF emergentes EMB','bonos'],['LQD','ETF corporativos LQD','bonos'],['HYG','ETF high yield HYG','bonos']];
 const finite=n=>n!==null&&n!==undefined&&n!==''&&Number.isFinite(Number(n));
 function validDate(date){if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}(?:$|T.*(?:Z|[+-]\d{2}:\d{2})$)/.test(date))return null;const ms=Date.parse(date);return Number.isFinite(ms)&&ms<=Date.now()+300000&&ms>=Date.now()-7*86400000?date:null}
-async function request(url){const r=await fetch(url,{headers:{Accept:'application/json','User-Agent':'Mozilla/5.0 (compatible; GAXSuite/1.0; +https://gaxsuite.com)'},signal:AbortSignal.timeout(6500),cf:{cacheTtl:300,cacheEverything:true}});if(!r.ok)throw Error('Market source unavailable');return r.json()}
+async function request(url,timeout=6500){const r=await fetch(url,{headers:{Accept:'application/json','User-Agent':'Mozilla/5.0 (compatible; GAXSuite/1.0; +https://gaxsuite.com)'},signal:AbortSignal.timeout(timeout),cf:{cacheTtl:300,cacheEverything:true}});if(!r.ok)throw Error('Market source unavailable');return r.json()}
 function normalize(a,meta){
  const price=Number(a?.precio),date=validDate(a?.hora)||validDate(a?.diaPx);
  if(!finite(a?.precio)||price<=0||!date)return null;
@@ -48,7 +48,7 @@ export async function loadAbaxMarkets(){
   ...EXTRA.map(async([symbol,name,group])=>{
    let d;
    const path='/v8/finance/chart/'+encodeURIComponent(symbol)+'?interval=1d&range=1d';
-   try{d=await request('https://query1.finance.yahoo.com'+path)}catch{d=await request('https://query2.finance.yahoo.com'+path)}
+   try{d=await request('https://query1.finance.yahoo.com'+path,3000)}catch{d=await request('https://query2.finance.yahoo.com'+path,3000)}
    const m=d?.chart?.result?.[0]?.meta;
    if(m?.symbol!==symbol)return null;
    const q=normalize({precio:m.regularMarketPrice,prev:m.chartPreviousClose,hora:Number.isFinite(m.regularMarketTime)?new Date(m.regularMarketTime*1000).toISOString():null},{symbol,name,group,dec:2});
