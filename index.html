@@ -942,6 +942,25 @@ header .ticker-window.gax-quote-box{display:flex;align-items:center;gap:8px}
 .ticker-flat{color:var(--muted);font-size:.7rem}
 header .ticker-window.gax-quote-box:focus-within .ticker-track{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.ticker-viewport{overflow-x:auto}}
+
+/* Keep the selector and quote animation in separate painted regions. */
+header .ticker-window.gax-quote-box{isolation:isolate;overflow:hidden;-webkit-mask-image:none;mask-image:none;gap:12px}
+header .clock{position:relative;white-space:nowrap;min-width:max-content}
+#marketCategory{flex:0 0 110px;width:110px;min-width:110px;max-width:110px;height:26px;margin:0;padding:3px 8px;border-radius:7px;font:500 10px/1.4 var(--mono);position:relative;z-index:2;box-sizing:border-box}
+#marketCategory:focus-visible{outline:1px solid var(--green);outline-offset:-2px}
+.ticker-viewport{position:relative;isolation:isolate;contain:paint;flex:1 1 0%;min-width:0;height:100%;display:flex;align-items:center;-webkit-mask-image:linear-gradient(to right,transparent,#000 10px,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(to right,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
+#cursorTrail{clip-path:inset(var(--gax-header-height,80px) 0 0)}
+@media(max-width:1100px){header .ticker-window.gax-quote-box{height:35px;gap:10px;padding:4px 10px}#marketCategory{flex-basis:105px;width:105px;min-width:105px;max-width:105px}}
+@media(prefers-reduced-motion:reduce){.ticker-viewport{-webkit-mask-image:none;mask-image:none}}
+
+
+@media(min-width:1101px) and (max-width:1250px){
+ header{grid-template-columns:105px auto minmax(0,1fr) auto;row-gap:8px;padding-bottom:0}
+ header .section-nav{grid-column:3;grid-row:1}
+ header .nav-actions{grid-column:4;grid-row:1}
+ header .ticker-window.gax-quote-box{grid-column:1/-1;grid-row:2;width:calc(100% + 2 * var(--gax-header-pad));margin:0 calc(-1 * var(--gax-header-pad));height:35px;padding:4px 10px;border-top:1px solid var(--line)}
+}
+
 </style>
 </head>
 <body>
@@ -1423,7 +1442,7 @@ if(!reduced&&window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
    if(e.pointerType&&e.pointerType!=='mouse')return;
    if(!(e.target instanceof Element))return;
    if(e.timeStamp-lastTrail<40)return;
-   if(e.target instanceof Element&&e.target.closest('button,a,input,select,textarea,label,.answer,.goal-config,.control,.bar-row,[role=button]'))return;
+   if(e.target instanceof Element&&e.target.closest('header,button,a,input,select,textarea,label,.answer,.goal-config,.control,.bar-row,[role=button]'))return;
    if(portraitEl){
      const bounds=portraitEl.getBoundingClientRect();
      if(e.clientX>=bounds.left&&e.clientX<=bounds.right&&e.clientY>=bounds.top&&e.clientY<=bounds.bottom)return;
